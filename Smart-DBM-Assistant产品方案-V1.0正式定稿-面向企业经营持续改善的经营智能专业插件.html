@@ -1,0 +1,3323 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart-DBM-Assistant 产品方案 · V1.0 正式定稿</title><style>:root{--dark:#101b19;--ink:#172421;--muted:#52635d;--line:#dde1dc;--paper:#fefefb;--bg:#f2f3ef;--green:#0c674f;--mint:#57e0b4;--rail:280px;--bar:64px;--size:17px;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button:focus-visible,a:focus-visible,input:focus-visible,.tablebox:focus-visible{outline:3px solid #4286e0;outline-offset:2px}
+[hidden]{display:none!important}::selection{background:#f7fa95;color:var(--dark)}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--dark);color:#e7efea;display:flex;flex-direction:column;z-index:20}
+.brand{height:var(--bar);display:flex;align-items:center;padding:0 22px;gap:10px;flex:none;border-bottom:1px solid #2b3834}
+.brand svg{width:27px;height:27px;color:var(--mint)}.brand b{font-size:22px;letter-spacing:.02em}.brand small{margin-left:auto;color:#acc1b9;font:12px ui-monospace,monospace}
+.find{border:1px solid #3b4b45;border-radius:6px;padding:10px 12px;margin:20px 16px 4px;display:flex;align-items:center;gap:10px;color:#c5d5ce;font-size:14px;flex:none}
+.find:hover{background:#25342f}.find svg{width:17px}.find kbd{margin-left:auto;font-size:12px;color:#b9cbc4;border:1px solid #495b53;padding:0 5px;border-radius:4px}
+.toclabel{color:#99ada4;display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px;font-size:12px;letter-spacing:.1em}
+.toclabel button{font-size:12px;letter-spacing:0}.toclabel button:hover{color:var(--mint)}
+#toc{overflow:auto;overscroll-behavior:contain;padding:0 12px 32px;scrollbar-color:#4c5b55 transparent;scrollbar-width:thin}
+.item{display:flex;align-items:center;border-radius:6px;margin-bottom:2px}
+.item a{flex:1;display:flex;align-items:baseline;font-size:14px;line-height:1.6;padding:9px 0 9px 10px;gap:9px}
+.item a i{font:12px/1.6 ui-monospace,monospace;min-width:18px;color:#8fa79e}
+.item button{color:#97aba3;min-width:32px;height:38px;display:grid;place-items:center}.item button svg{width:16px;transition:transform .14s}.item button[aria-expanded=true] svg{transform:rotate(90deg)}
+.item:hover,.subs a:hover{background:#1d2d28}.item.active{background:#1d3931}.item.active a,.item.active a i,.item.active button,.subs a[aria-current]{color:var(--mint)}
+.subs{border-left:1px solid #35443f;margin:6px 4px 10px 18px;padding-left:9px}
+.subs a{display:block;font-size:13px;color:#becdc7;line-height:1.65;padding:6px 9px;border-radius:4px}.subs .sub4{padding-left:20px;color:#a4b9b0}
+.groupsep{height:1px;background:#31413b;margin:14px 10px}
+main{margin-left:var(--rail)}header{position:sticky;top:0;height:var(--bar);z-index:5;display:flex;align-items:center;gap:10px;padding:0 clamp(16px,3vw,48px);background:rgba(249,250,246,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.tabs{display:flex;align-items:stretch;height:100%;gap:24px}.tabs a{display:flex;align-items:center;color:var(--muted);font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;padding-top:2px}.tabs a[aria-current]{color:var(--green);border-color:var(--green);font-weight:650}.tabs a:hover{color:var(--green)}
+.tools{margin-left:auto;display:flex;gap:4px;align-items:center}.tools button,.smallbtn,.close{height:38px;min-width:38px;display:grid;place-items:center;border-radius:6px;color:var(--muted)}.tools button:hover,.smallbtn:hover,.close:hover{background:#e5ebe5;color:var(--ink)}.tools button:disabled{opacity:.4;cursor:default}
+.tools .divider{border-right:1px solid var(--line);height:18px;margin:0 6px}.tools span{font-size:12px;color:var(--muted);min-width:34px;text-align:center}
+#track{position:absolute;bottom:-1px;left:0;width:0;height:2px;background:var(--mint);pointer-events:none}
+article{max-width:984px;margin:28px auto 64px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(30px,4.5vw,68px) clamp(32px,5.5vw,84px) 80px;line-height:1.92;font-size:var(--size);overflow-wrap:anywhere;line-break:strict}
+@media(min-width:1100px) and (max-width:1320px){article{margin-inline:24px}}
+article [id]{scroll-margin-top:calc(var(--bar) + 23px)}article h1,article h2,article h3,article h4{line-height:1.45;font-weight:640;text-wrap:pretty}
+article h1{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1.25}
+article h1 .dash{font-size:0}article h1 .subtitle{display:block;font-size:.53em;font-weight:500;letter-spacing:.05em;color:var(--green);margin:12px 0 0}
+article h1+p{font-size:14px;color:var(--muted);margin:18px 0 0;line-height:1.65;padding-bottom:32px;border-bottom:2px solid var(--ink)}article h1+p strong{font-weight:450}
+article h2{margin:3.5em 0 .8em;padding-top:1.25em;border-top:2px solid var(--ink);font-size:1.56em;letter-spacing:-.02em}
+article h2:first-of-type{margin-top:1.25em;padding:0;border:0}article h3{margin:2.2em 0 .75em;font-size:1.23em}article h4{margin:1.8em 0 .55em;color:var(--green);font-size:1.07em}
+article p{margin:.85em 0}article strong{font-weight:650}article a[href]{color:var(--green);text-decoration:underline;text-decoration-color:#81bba9;text-underline-offset:3px;text-decoration-thickness:1px}
+article a[href]:hover{background:#def5eb;text-decoration-color:currentColor}article a.source:after{content:" ↗";font-size:.8em}article a[id]:empty{display:block;height:0}
+article ul,article ol{padding-left:1.5em;margin:.9em 0}li{padding-left:.22em;margin:.45em 0}li::marker{color:var(--green);font-weight:600}
+blockquote{border-left:3px solid #288569;background:#f0f7f3;margin:1.25em 0;padding:.85em 1.2em;font-size:.96em}blockquote p{margin:.35em 0}blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+.tablebox{overflow-x:auto;margin:1.25em 0 1.7em}table{width:100%;border-collapse:collapse;font-size:max(.875em,13px);line-height:1.75;text-align:left;overflow-wrap:break-word}
+th,td{vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{color:#23443a;font-weight:630;background:#eaf0ec;border-top:1px solid #a8bdb4}
+td:first-child{font-weight:540}tbody tr:nth-child(even){background:#f8f9f6}tbody tr:hover{background:#f0f6f1}table.two th:first-child{width:30%}table.three th:first-child{width:24%}
+code{font: .89em/1.65 ui-monospace,monospace;background:#edf0eb;border-radius:4px;padding:.1em .25em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0eb;padding:16px}
+#up{position:fixed;right:20px;bottom:20px;width:40px;height:40px;color:var(--paper);background:var(--dark);display:grid;place-items:center;border-radius:50%}
+dialog{padding:0;max-width:min(660px,94vw);width:100%;background:var(--paper);color:var(--ink);border:none;border-radius:12px;position:fixed;margin:10vh auto auto;max-height:78vh;box-shadow:0 20px 60px #11291f25}
+dialog::backdrop,#shade{background:rgba(8,22,17,.5)}.query{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#q{flex:1;min-width:0;padding:8px 0;border:none;background:none;outline:none;font-size:16px}.query:focus-within{border-color:var(--green)}
+#status{font-size:13px;color:var(--muted);padding:12px 20px}
+#results{max-height:calc(74vh - 110px);overflow:auto;padding:0 12px 8px}
+#results a{padding:12px;border-radius:6px;display:block;font-size:14px;line-height:1.65}#results a:hover,#results a:focus{background:#edf3ef}
+#results b{display:block;color:var(--green);font-size:13px;margin-bottom:4px}mark{background:#f6f994;color:inherit}
+.smallbtn,#shade{display:none}#menuclose{color:#d3ded9}.hit{background:#fbfbd7;outline:2px solid #e4e791}
+@media(max-width:1099px){main{margin:0}aside{display:none}.smallbtn{display:grid}.open aside{display:flex;max-width:90vw}.open #shade{display:block;position:fixed;inset:0;z-index:15}.open{overflow:hidden}article{margin:16px auto;border:0}header{gap:4px}}
+@media(max-width:700px){:root{--bar:54px;--size:16px}.tabs{gap:14px}header{padding:0 8px}.tools{gap:0}.tools button,.smallbtn{min-width:33px}#print,.tools .divider,.tools span{display:none}article{padding:28px 20px 56px;margin:0;border-radius:0}article h1+p{font-size:13px;padding-bottom:24px}article h2{font-size:1.38em}article h3{font-size:1.17em}article h1{font-size:29px}th,td{padding:9px}#up{bottom:12px;right:12px}}
+@media(max-width:360px){.tabs{gap:9px}.tabs a{font-size:13px}.tools button{min-width:28px}}
+@media print{@page{margin:17mm 16mm}aside,header,#shade,#up,dialog{display:none!important}body,main,article{background:white;margin:0;padding:0;border:none;max-width:none;color:black}article{font-size:10.5pt;line-height:1.65}article h2:not(:first-of-type){break-before:page;padding-top:6pt;margin-top:0}h1,h2,h3,h4{break-after:avoid}tr,blockquote{break-inside:avoid}article a[href]{text-decoration:none;color:inherit}article .tablebox{overflow:visible}table{min-width:0!important;font-size:9pt}th,td{padding:5pt;overflow-wrap:anywhere}#body .hit{background:transparent;outline:none}}
+@media(min-width:1100px){#mobilefind{display:none}}
+@media(max-width:380px){.tablebox{margin-inline:-4px}}
+@media print{article h2:not(:first-of-type){break-before:auto;page-break-before:auto}article h2{break-after:avoid}}
+.item a,.subs a{text-wrap:balance}
+@media(min-width:1100px){.item a{letter-spacing:-.015em}.item button{min-width:28px}}
+article h1 .subtitle{display:block;margin-top:.42em;font-size:.61em;line-height:1.55;color:var(--green)}
+table.coverage th:nth-child(1){width:13%}table.coverage th:nth-child(2){width:30%}table.coverage th:nth-child(3){width:18%}table.coverage td:nth-child(3) a{white-space:nowrap}
+@media screen {table.coverage,table.wide{min-width:610px}table.three{min-width:490px}table.two{min-width:345px}}
+@media(max-width:540px){.tabs a:last-child{display:none}article h1{font-size:1.7em;overflow-wrap:anywhere}.tabs a{padding:5px 6px}}
+@media print{.tablebox{overflow:visible}table{min-width:0!important}thead{display:table-header-group}tr{break-inside:avoid}h3{break-after:avoid}}
+</style></head>
+<body id="top"><aside aria-label="本册导航" id="rail">
+<div class="brand"><button class="smallbtn" id="menuclose" aria-label="关闭目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h6l3 3 3-3h6v15h-6l-3 2-3-2H3z M12 7v14 M6 9h3 M15 9h3 M6 13h3 M15 13h3"/></svg><b>S-DBM</b><small>V1.0 正式定稿</small></div>
+<button id="find" class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg>搜索本册<kbd>/</kbd></button>
+<div class="toclabel">目录<button id="fold">展开全部</button></div>
+<nav id="toc" aria-label="章节目录"><section><div class="item"><a href="#opening" title="导言　如果一家企业没有提出任何具体需求">导言</a></div></section><section><div class="item"><a href="#p1" title="第一篇　产品定位与设计原则"><i>01</i>产品定位与设计原则</a><button aria-expanded="false" title="展开或收起" aria-label="产品定位与设计原则子目录" aria-controls="sub1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub1" class="subs" hidden><a class="sub3" href="#s1-1">1.1　产品背景及需要解决的经营问题</a><a class="sub3" href="#s1-2">1.2　Smart DBM Assistant 的产品定义</a><a class="sub3" href="#s1-3">1.3　目标用户及实际使用者</a><a class="sub3" href="#s1-4">1.4　企业经营认知、经营决策与经营改善</a><a class="sub3" href="#s1-5">1.5　企业 AI 经营顾问与自主经营助手</a><a class="sub3" href="#s1-6">1.6　专业插件及企业经营工作空间的关系</a><a class="sub3" href="#s1-7">1.7　Agent 产品五项通用设计原则</a><a class="sub3" href="#s1-8">1.8　Host、Agent、插件及企业各自承担的责任</a><a class="sub3" href="#s1-9">1.9　与 FDE、三仓及业务产品的关系</a><a class="sub3" href="#s1-10">1.10　独立使用、联合使用及跨 Agent 协作</a><a class="sub3" href="#s1-11">1.11　产品长期价值及需要验证的核心假设</a><a class="sub3" href="#s1-12">1.12　产品范围与明确排除的能力</a></div></section><section><div class="item"><a href="#p2" title="第二篇　产品使用体验与典型经营场景"><i>02</i>产品使用体验与典型经营场景</a><button aria-expanded="false" title="展开或收起" aria-label="产品使用体验与典型经营场景子目录" aria-controls="sub2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub2" class="subs" hidden><a class="sub3" href="#s2-1">2.1　首次进入一家陌生企业</a><a class="sub3" href="#s2-2">2.2　只有经营资料，没有明确需求</a><a class="sub3" href="#s2-3">2.3　企业已有明确经营问题</a><a class="sub3" href="#s2-4">2.4　企业已经提出具体解决方案</a><a class="sub3" href="#s2-5">2.5　企业主动寻找新的经营机会</a><a class="sub3" href="#s2-6">2.6　制定年度、季度及专项经营方案</a><a class="sub3" href="#s2-7">2.7　开展定量经营模拟与资源优化</a><a class="sub3" href="#s2-8">2.8　接受持续经营委托</a><a class="sub3" href="#s2-9">2.9　经营过程中出现突发变化</a><a class="sub3" href="#s2-10">2.10　跨会话、跨人员和跨经营周期接续</a><a class="sub3" href="#s2-11">2.11　企业更换 Host、暂停使用及移交</a><a class="sub3" href="#s2-12">2.12　产品如何减少企业人员操作</a></div></section><section><div class="item"><a href="#p3" title="第三篇　专业能力体系与 Skills 设计原则"><i>03</i>专业能力体系与 Skills 设计原则</a><button aria-expanded="false" title="展开或收起" aria-label="专业能力体系与 Skills 设计原则子目录" aria-controls="sub3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub3" class="subs" hidden><a class="sub3" href="#s3-1">3.1　四组十项专业能力的整体关系</a><a class="sub3" href="#s3-2">3.2　模型原生能力与专业增量能力</a><a class="sub3" href="#s3-3">3.3　专业知识及参考资料的按需使用</a><a class="sub3" href="#s3-4">3.4　DBM 综合经营助手候选 Skill</a><a class="sub3" href="#s3-5">3.5　企业认知与业务建模候选 Skill</a><a class="sub3" href="#s3-6">3.6　经营机会发现与诊断候选 Skill</a><a class="sub3" href="#s3-7">3.7　经营方案模拟与优化候选 Skill</a><a class="sub3" href="#s3-8">3.8　自主经营与实施跟踪候选 Skill</a><a class="sub3" href="#s3-9">3.9　经营效果验证与学习候选 Skill</a><a class="sub3" href="#s3-10">3.10　Agent 自主选择和组合专业能力</a><a class="sub3" href="#s3-11">3.11　专业工具、已有 SDK 及第三方能力复用</a><a class="sub3" href="#s3-12">3.12　专业指导的增量验证、简化与退出</a></div></section><section><div class="item"><a href="#p4" title="第四篇　企业经营工作空间"><i>04</i>企业经营工作空间</a><button aria-expanded="false" title="展开或收起" aria-label="企业经营工作空间子目录" aria-controls="sub4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub4" class="subs" hidden><a class="sub3" href="#s4-1">4.1　企业经营工作空间的定位与所有权</a><a class="sub3" href="#s4-2">4.2　企业、组织、经营范围及访问隔离</a><a class="sub3" href="#s4-3">4.3　企业业务模型与经营议题两条主线</a><a class="sub3" href="#s4-4">4.4　经营委托及持续工作依据</a><a class="sub3" href="#s4-5">4.5　企业业务认知及长期维护</a><a class="sub3" href="#s4-6">4.6　经营问题、机会及经营议题</a><a class="sub3" href="#s4-7">4.7　经营决策、备选方案及历史依据</a><a class="sub3" href="#s4-8">4.8　经营实施、异常及未完成承诺</a><a class="sub3" href="#s4-9">4.9　经营效果、复盘及经验积累</a><a class="sub3" href="#s4-10">4.10　企业资料、经营证据及专业资产引用</a><a class="sub3" href="#s4-11">4.11　经营认知修订及影响范围追踪</a><a class="sub3" href="#s4-12">4.12　跨任务、跨周期及跨 Agent 工作接续</a><a class="sub3" href="#s4-13">4.13　与 FDE 工作空间及现有系统的协作</a><a class="sub3" href="#s4-14">4.14　最小必要维护、历史保留及退出</a></div></section><section><div class="item"><a href="#p5" title="第五篇　企业自主认知与业务建模"><i>05</i>企业自主认知与业务建模</a><button aria-expanded="false" title="展开或收起" aria-label="企业自主认知与业务建模子目录" aria-controls="sub5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub5" class="subs" hidden><a class="sub3" href="#s5-1">5.1　企业没有提出具体需求时如何开始</a><a class="sub3" href="#s5-2">5.2　企业资源发现与获准使用</a><a class="sub3" href="#s5-3">5.3　十一项企业整体认知维度</a><a class="sub3" href="#s5-4">5.4　自主选择调查资料、人员及路径</a><a class="sub3" href="#s5-5">5.5　从真实业务追踪企业运行机制</a><a class="sub3" href="#s5-6">5.6　探索性数据分析与业务证据验证</a><a class="sub3" href="#s5-7">5.7　认知状态、冲突及关键未知</a><a class="sub3" href="#s5-8">5.8　初次企业认知的完成条件</a><a class="sub3" href="#s5-9">5.9　通用、行业及企业三个层次的业务模型</a><a class="sub3" href="#s5-10">5.10　八类企业业务模型视角</a><a class="sub3" href="#s5-11">5.11　L0～L4 渐进式业务建模</a><a class="sub3" href="#s5-12">5.12　自然语言与结构化表达</a><a class="sub3" href="#s5-13">5.13　经营影响关系及因果假设</a><a class="sub3" href="#s5-14">5.14　历史、现状、目标及待验证假设</a><a class="sub3" href="#s5-15">5.15　企业业务变化、认知修正及影响分析</a><a class="sub3" href="#s5-16">5.16　与 DDA、DKA、DOA 的专业边界</a></div></section><section><div class="item"><a href="#p6" title="第六篇　主动经营发现与独立经营咨询"><i>06</i>主动经营发现与独立经营咨询</a><button aria-expanded="false" title="展开或收起" aria-label="主动经营发现与独立经营咨询子目录" aria-controls="sub6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub6" class="subs" hidden><a class="sub3" href="#s6-1">6.1　响应企业需求与主动发现经营机会</a><a class="sub3" href="#s6-2">6.2　八类经营问题及机会发现方向</a><a class="sub3" href="#s6-3">6.3　从未登记需求及客户另购行为发现价值</a><a class="sub3" href="#s6-4">6.4　现有经营改善与新业务创新</a><a class="sub3" href="#s6-5">6.5　经营线索、假设、议题及持续演进</a><a class="sub3" href="#s6-6">6.6　调查优先级、改善优先级与实施优先级</a><a class="sub3" href="#s6-7">6.7　从企业原始诉求追溯经营目标</a><a class="sub3" href="#s6-8">6.8　七类经营诊断方向</a><a class="sub3" href="#s6-9">6.9　多种原因假设及反例验证</a><a class="sub3" href="#s6-10">6.10　多来源认知冲突及真实利益关系</a><a class="sub3" href="#s6-11">6.11　经营目标分解与指标驱动关系</a><a class="sub3" href="#s6-12">6.12　独立评价用户提出的解决方案</a><a class="sub3" href="#s6-13">6.13　跨经营议题的资源冲突及综合判断</a><a class="sub3" href="#s6-14">6.14　低成本取证及经营试验设计</a><a class="sub3" href="#s6-15">6.15　经营咨询意见、企业裁决及后续工作</a></div></section><section><div class="item"><a href="#p7" title="第七篇　经营方案设计、模拟与自主优化"><i>07</i>经营方案设计、模拟与自主优化</a><button aria-expanded="false" title="展开或收起" aria-label="经营方案设计、模拟与自主优化子目录" aria-controls="sub7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub7" class="subs" hidden><a class="sub3" href="#s7-1">7.1　从经营问题形成可选择的行动</a><a class="sub3" href="#s7-2">7.2　维持现状、最小改善、深度改善与创新</a><a class="sub3" href="#s7-3">7.3　企业经营目标及多目标取舍</a><a class="sub3" href="#s7-4">7.4　经营计算模型的自主建立</a><a class="sub3" href="#s7-5">7.5　决策变量、经营参数及资源约束</a><a class="sub3" href="#s7-6">7.6　八类经营模拟能力</a><a class="sub3" href="#s7-7">7.7　数据证据充分程度及模拟边界</a><a class="sub3" href="#s7-8">7.8　Agent 自主选择计算及优化方法</a><a class="sub3" href="#s7-9">7.9　已有专业工具及计算环境复用</a><a class="sub3" href="#s7-10">7.10　边际收益、机会成本及决策临界条件</a><a class="sub3" href="#s7-11">7.11　跨领域资源竞争及企业整体优化</a><a class="sub3" href="#s7-12">7.12　经营试验、因果证据及模型验证</a><a class="sub3" href="#s7-13">7.13　独立复算、反例和最优性证明</a><a class="sub3" href="#s7-14">7.14　经营推荐、备选方案及改判条件</a><a class="sub3" href="#s7-15">7.15　探索性模型与正式产品能力的衔接</a></div></section><section><div class="item"><a href="#p8" title="第八篇　自主经营实施与持续经营"><i>08</i>自主经营实施与持续经营</a><button aria-expanded="false" title="展开或收起" aria-label="自主经营实施与持续经营子目录" aria-controls="sub8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub8" class="subs" hidden><a class="sub3" href="#s8-1">8.1　经营分析、咨询、实施及持续经营四种模式</a><a class="sub3" href="#s8-2">8.2　经营委托及十项授权参考维度</a><a class="sub3" href="#s8-3">8.3　五类经营权限的分别判断</a><a class="sub3" href="#s8-4">8.4　Agent 自主制定经营计划</a><a class="sub3" href="#s8-5">8.5　已有业务产品发现、选择及调用</a><a class="sub3" href="#s8-6">8.6　DBM、FDE 与 AO 等专业产品协作</a><a class="sub3" href="#s8-7">8.7　多个 Agent 的经营责任及控制边界</a><a class="sub3" href="#s8-8">8.8　授权内自主决策与直接执行</a><a class="sub3" href="#s8-9">8.9　经营行动、实际生效及业务履约</a><a class="sub3" href="#s8-10">8.10　资源占用、在途状态及滚动优化</a><a class="sub3" href="#s8-11">8.11　经营异常识别、补救、撤销及恢复</a><a class="sub3" href="#s8-12">8.12　授权变更、过期及撤回</a><a class="sub3" href="#s8-13">8.13　关键经营时点、接管及业务连续性</a><a class="sub3" href="#s8-14">8.14　Host 运行能力及持续经营保障</a><a class="sub3" href="#s8-15">8.15　减少人工确认与重大事项升级</a><a class="sub3" href="#s8-16">8.16　经营实施记录及责任追溯</a></div></section><section><div class="item"><a href="#p9" title="第九篇　经营价值验证、持续学习与专业积累"><i>09</i>经营价值验证、持续学习与专业积累</a><button aria-expanded="false" title="展开或收起" aria-label="经营价值验证、持续学习与专业积累子目录" aria-controls="sub9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub9" class="subs" hidden><a class="sub3" href="#s9-1">9.1　经营实施结果与经营价值的区别</a><a class="sub3" href="#s9-2">9.2　原有做法、实际方案及反事实比较</a><a class="sub3" href="#s9-3">9.3　经营增量、因果判断及价值归因</a><a class="sub3" href="#s9-4">9.4　DBM、产品、组织及外部环境的贡献</a><a class="sub3" href="#s9-5">9.5　事前预测与实际结果偏差分析</a><a class="sub3" href="#s9-6">9.6　经营试验与持续优化之间的平衡</a><a class="sub3" href="#s9-7">9.7　即时、企业、行业及通用四个学习层次</a><a class="sub3" href="#s9-8">9.8　企业专属经营认知及决策经验积累</a><a class="sub3" href="#s9-9">9.9　业务模型和经营计算模型持续修正</a><a class="sub3" href="#s9-10">9.10　历史经验限制、失效及负面迁移</a><a class="sub3" href="#s9-11">9.11　行业专业经验提炼及跨行业复用</a><a class="sub3" href="#s9-12">9.12　企业知识权益、授权及信息隔离</a><a class="sub3" href="#s9-13">9.13　Agent 专业工作质量评价</a><a class="sub3" href="#s9-14">9.14　专业参考、Skill 及工具的持续改善</a><a class="sub3" href="#s9-15">9.15　长期经营智能的增量价值验证</a></div></section><section><div class="item"><a href="#p10" title="第十篇　产品架构边界、首批验证范围与产品价值评估"><i>10</i>产品架构边界、首批验证范围与产品价值评估</a><button aria-expanded="false" title="展开或收起" aria-label="产品架构边界、首批验证范围与产品价值评估子目录" aria-controls="sub10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div id="sub10" class="subs" hidden><a class="sub3" href="#s10-1">10.1　产品整体逻辑架构</a><a class="sub3" href="#s10-2">10.2　专业插件、企业工作空间及 Host 的边界</a><a class="sub3" href="#s10-3">10.3　专业参考资料、Skills 及工具的职责</a><a class="sub3" href="#s10-4">10.4　自然语言、结构化表达及必要计算支持</a><a class="sub3" href="#s10-5">10.5　企业现有系统及专业资源接入原则</a><a class="sub3" href="#s10-6">10.6　权限、安全、数据隔离及确定性保障</a><a class="sub3" href="#s10-7">10.7　与 S-FDE Assistant 既有能力的复用关系</a><a class="sub3" href="#s10-8">10.8　与三仓及 DAPM 的正式协作关系</a><a class="sub3" href="#s10-9">10.9　长期产品蓝图与首批价值验证范围</a><a class="sub3" href="#s10-10">10.10　首要使用者及优先经营场景</a><a class="sub3" href="#s10-11">10.11　候选产品能力的必要性判断</a><a class="sub3" href="#s10-12">10.12　十项核心产品价值假设</a><a class="sub3" href="#s10-13">10.13　公平对照及真实 Agent 行为验证</a><a class="sub3" href="#s10-14">10.14　工程验证、产品验收与经营价值验证</a><a class="sub3" href="#s10-15">10.15　使用成本、维护成本及产品投入评价</a><a class="sub3" href="#s10-16">10.16　继续投入、调整方向及停止建设条件</a></div></section><section><div class="item"><a href="#closing" title="结语　企业持续使用以后，Agent 应该变得怎样">结语</a></div></section><section><div class="item"><a href="#app-a" title="附录 A　术语及核心对象关系"><i>A</i>术语及核心对象关系</a></div></section><section><div class="item"><a href="#app-b" title="附录 B　十项专业能力及候选 Skills"><i>B</i>十项专业能力及候选 Skills</a></div></section><section><div class="item"><a href="#app-c" title="附录 C　企业经营工作空间的内容与维护边界"><i>C</i>企业经营工作空间的内容与维护边界</a></div></section><section><div class="item"><a href="#app-d" title="附录 D　DBM 与各专业体系的职责协作对照"><i>D</i>DBM 与各专业体系的职责协作对照</a></div></section><section><div class="item"><a href="#app-e" title="附录 E　典型经营场景与产品验证案例"><i>E</i>典型经营场景与产品验证案例</a></div></section><section><div class="item"><a href="#app-f" title="附录 F　产品能力与 DBM 两册对照"><i>F</i>产品能力与 DBM 两册对照</a></div></section><section><div class="item"><a href="#app-g" title="附录 G　产品定位共识及16项改进建议落实对照"><i>G</i>产品定位共识及16项改进建议落实对照</a></div></section><section><div class="item"><a href="#app-h" title="附录 H　历史实践、已知证据及待验证假设"><i>H</i>历史实践、已知证据及待验证假设</a></div></section></nav></aside><div id="shade"></div>
+<main><header><button class="smallbtn" id="menu" aria-label="打开目录" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<nav class="tabs" aria-label="快捷阅读"><a href="#top" aria-current="page">产品方案</a><a href="#app-g">逐项对照</a><a href="#app-h">证据</a></nav><div class="tools">
+<button id="mobilefind" class="smallbtn" aria-label="搜索本册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg></button>
+<button id="minus" aria-label="减小字号" title="减小字号">A−</button><span id="fontsize"></span><button id="plus" aria-label="增大字号" title="增大字号">A+</button><div class="divider"></div>
+<button id="print" aria-label="打印文档" title="打印文档"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11h1"/></svg></button></div><div id="track"></div></header>
+<article id="body"><h1>Smart-DBM-Assistant 产品方案<span class="subtitle">面向企业经营持续改善的经营智能专业插件</span></h1>
+<p><strong>V1.0 正式定稿　·　2026 年 12 月 30 日　·　产品定位与价值验证方案</strong></p>
+<p>Smart DBM Assistant（S-DBM Assistant，企业经营智能助手）</p>
+<p><strong>产品定位</strong>　以专业插件为使用入口，以企业持有的经营工作空间延续业务认知、决策和实践经验。Agent 在有效委托内自主调查、提出建议、实施获准方案并追踪结果。企业有权者保留经营裁决权。</p>
+<p><strong>首要验证问题</strong>　换一名 Agent 接班后，持续维护少量可追溯的经营判断，能否比同等信息下的普通交班更可靠、更省人力？若手册和现有交班办法已足够，就保留现有做法。</p>
+<div class="tablebox"><table class="two">
+<thead>
+<tr>
+<th>想先弄清什么</th>
+<th>从这里开始</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经营负责人第一次会收到什么</td>
+<td><a href="#opening">导言</a> · <a href="#p2">使用体验</a> · <a href="#s6-12">投资意见</a></td>
+</tr>
+<tr>
+<td>哪些事能委托，失误如何判定</td>
+<td><a href="#s8-8">具体动作授权</a> · <a href="#s8-13">接管时限</a> · <a href="#s10-14">未通过条件</a></td>
+</tr>
+<tr>
+<td>Agent 要比现有手册多做什么</td>
+<td><a href="#p3">专业能力</a> · <a href="#p4">企业工作空间</a> · <a href="#s10-16">如何决定是否投入</a></td>
+</tr>
+<tr>
+<td>怎样从一笔交易走到企业经营判断</td>
+<td><a href="#p5">首次调查</a> · <a href="#p6">机会与诊断</a> · <a href="#p7">预算推演</a> · <a href="#p9">复盘</a></td>
+</tr>
+<tr>
+<td>如何核对定稿改进、共识和证据</td>
+<td><a href="#app-e">案例与反例</a> · <a href="#app-f">两册对照</a> · <a href="#app-g">定稿对照</a> · <a href="#app-h">证据边界</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>适用范围</strong>　本文确定产品的长期定位、职责边界、使用场景和价值验证方法。V1.0 是方案版本。专业依据为 DBM 两册 V1.3。文中“应”表示产品目标，“建议”表示按情境选择的做法。企业、试算、对话和业务回执均为推演，既有验证另列来源。方案定稿不授予工程建设、企业数据访问或经营执行权限。</p>
+<p><strong>版本沿革</strong>　<a class="source" href="file:///Users/huangbo/.codex/visualizations/2026/12/26/01a2b2c7-b28c-7b60-8e84-a678667f749b/Smart-DBM-Assistant%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88-V1.0%E5%88%9D%E7%A8%BF-%E9%9D%A2%E5%90%91%E4%BC%81%E4%B8%9A%E7%BB%8F%E8%90%A5%E6%8C%81%E7%BB%AD%E6%94%B9%E5%96%84%E7%9A%84%E7%BB%8F%E8%90%A5%E6%99%BA%E8%83%BD%E4%B8%93%E4%B8%9A%E6%8F%92%E4%BB%B6.md">初稿</a>和<a class="source" href="file:///Users/huangbo/.codex/visualizations/2026/12/26/01a2b2c7-b28c-7b60-8e84-a678667f749b/Smart-DBM-Assistant%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88-V1.0%E5%88%9D%E7%A8%BF-%E9%9D%9E%E4%BD%9C%E8%80%85%E7%8B%AC%E7%AB%8B%E5%AE%A1%E6%9F%A5%E6%8A%A5%E5%91%8A.md">首次独立审查</a>形成 12 项修订建议。<a class="source" href="file:///Users/huangbo/.codex/visualizations/2026/12/26/01a2b2c7-b28c-7b60-8e84-a678667f749b/Smart-DBM-Assistant%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88-V1.0%E7%AC%AC%E4%BA%8C%E7%A8%BF-%E9%9D%A2%E5%90%91%E4%BC%81%E4%B8%9A%E7%BB%8F%E8%90%A5%E6%8C%81%E7%BB%AD%E6%94%B9%E5%96%84%E7%9A%84%E7%BB%8F%E8%90%A5%E6%99%BA%E8%83%BD%E4%B8%93%E4%B8%9A%E6%8F%92%E4%BB%B6.md">第二稿</a>经<a class="source" href="file:///Users/huangbo/.codex/visualizations/2026/12/26/01a2b2c7-b28c-7b60-8e84-a678667f749b/Smart-DBM-Assistant%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88-V1.0%E7%AC%AC%E4%BA%8C%E7%A8%BF-%E9%9D%9E%E4%BD%9C%E8%80%85%E7%8B%AC%E7%AB%8B%E5%AE%A1%E6%9F%A5%E6%8A%A5%E5%91%8A.md">第二次独立审查</a>，确认原三项定稿阻断已解除。本版另落实五项建议，正文及复核位置见<a href="#app-g">附录 G</a>。</p>
+
+<h2 id="opening">导言　如果一家企业没有提出任何具体需求</h2>
+<p>周二上午，晴岚衣舍的总经理给出一份获准只读的经营资料目录。里面有月报、加盟合同摘要、商品表和门店例会纪要。没有项目清单。</p>
+<blockquote>
+<p>“先看看我们公司，告诉我下周开会最值得讨论什么。”</p>
+</blockquote>
+<p>月报里，库存金额在涨。例会纪要里，店长却说经常没货。两句话可以同时成立。Agent 从一张退单上找到顾客要的款色码，又找到同款异店库存。甲店查询的区域报表显示两件。一件在甲店，已预留，另一件在加盟丙店。谁能答应顾客周六取衣？</p>
+<p>如果直接让系统展示“附近有两件”，导购可能更快地作出一个无法兑现的承诺。若转而研究“谁有权调、哪件能按时到、哪一步能向客户承诺”，总经理就有机会在下周锁定订货量之前改变安排。</p>
+<p>首份回信可以很短。</p>
+<blockquote>
+<p>两家样店的退单中出现过缺码和到货过晚。现有记录还不能估计全公司的损失。建议先核这两家店同期的预留、调拨和实际签收。如果在顾客需要时两家都没有可调库存，会议先谈订货结构。如果货能及时到却无人确认，先谈交接。顾客 Q11 按时取衣后还问过面试搭配价格。先查原权益和实际付款，现有询价不能计作另购。</p>
+</blockquote>
+<p>第二个月，总部把加盟补充协议放入获准查阅的目录，没人提醒接班人。下一位 Agent 能否主动查出只有丙店部分商品获得申请资格？能否找到仍按旧口径办理的订单，同时让其他正常调拨继续？这比保存一份更长的企业介绍更能检验产品价值。</p>
+<p><strong>贯穿案例的共同口径</strong>　晴岚衣舍为虚构企业。案例从上一季度末的经营会走到下一季度复盘。公司有直营、加盟和线上渠道，营销试算仅覆盖华东 100 家指定直营店。甲、乙为其中两家样店，丙为范围外加盟店。A、B、C 是 100 店的分组，与甲乙丙无对应关系。200 万元导购投资使用独立的年度测算，500 万元是下一季度营销上限，穿搭收费试算也单列。三笔账不能相加。印务、维修、制造等为另设情境。</p>
+
+<h2 id="p1">第一篇　产品定位与设计原则</h2>
+
+<h3 id="s1-1">1.1　产品背景及需要解决的经营问题</h3>
+<p>一家企业往往已经有报表，也有人知道例外，但下一位接手的人未必知道昨天的安排为何成立，今天还能不能沿用。产品优先研究三种代价，包括重复解释同一家企业，基于过期关系作决定，以及批准之后无人确认真实结果。衡量代价时同时计算企业人员和 Agent 为持续维护多付出的工作。</p>
+
+<h3 id="s1-2">1.2　Smart DBM Assistant 的产品定义</h3>
+<p><strong>Smart DBM Assistant 是以专业插件为使用入口、以企业长期经营工作空间为持续积累基础，赋予通用 AI Agent 企业自主认知、业务建模、经营咨询、经营模拟、自主经营优化、经营实施及持续学习能力的企业经营智能专业助手。</strong></p>
+<p>DBM 是 Domain Business Modeling。其第一项基础能力是自主建立并持续维护企业整体业务认知与企业业务模型。用户可以从一项小委托开始，也可委托持续经营。初次使用不要求先建完整模型。</p>
+
+<h3 id="s1-3">1.3　目标用户及实际使用者</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>使用者</th>
+<th>最常遇到的选择</th>
+<th>交付到什么程度才有用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业经营者与投入负责人</td>
+<td>先改善哪项业务，是否值得投资</td>
+<td>知道可选行动、代价、关键未知和改判条件</td>
+</tr>
+<tr>
+<td>区域及业务负责人</td>
+<td>在承诺到期前如何调度</td>
+<td>能逐项定位可动资源、接手方、最后补救时间</td>
+</tr>
+<tr>
+<td>店长、业务专家</td>
+<td>报表与现场为什么不一致</td>
+<td>只需确认有分歧的那一笔，能更正错误解释</td>
+</tr>
+<tr>
+<td>经营咨询人员与受托 Agent</td>
+<td>分散证据如何支撑判断</td>
+<td>换人后能从原件走到同一判断，或指出改变判断的新事实</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议首批验证优先服务在同一家企业反复作出资源配置决定的业务负责人，以及负责取证和接续的咨询人员。企业经营者评价是否值得持续投入。一张表的偶发查询可直接使用现有工具。</p>
+
+<h3 id="s1-4">1.4　企业经营认知、经营决策与经营改善</h3>
+<p>按“谁靠什么取得收益、现在还能改变什么、结果怎样回来”串联专业工作。丙店的库存权属属于认知，是否允许门店承诺周六取衣属于决定，误承诺、退单与额外工时的变化才显示改善程度。若更正一句报表注释就够，交付到此即可。</p>
+
+<h3 id="s1-5">1.5　企业 AI 经营顾问与自主经营助手</h3>
+<p>同一企业可以委托 Agent 诊断商品问题、比较营销预算、直接调度获准时段。每件事的终点由委托单独决定。咨询时给出独立推荐及反证，实施时还要查原端接收和履约。持续经营增加复查、调整和接班责任。</p>
+
+<h3 id="s1-6">1.6　专业插件及企业经营工作空间的关系</h3>
+<p>插件提供跨企业通用的专业方法与经过验证的支持。企业保留自己的材料、判断和工作成果。升级或卸载插件后，接手人仍应能在企业允许的位置读懂未决事项、原件位置和适用条件。插件发布包不携带企业私有资料。</p>
+
+<h3 id="s1-7">1.7　Agent 产品五项通用设计原则</h3>
+<ol>
+<li>Host 管环境，保障权限、安全、数据边界和必须确定性执行的业务契约。实际业务入口也要履行本身的控制责任。</li>
+<li>Agent 自主理解目标、判断、规划、执行、验证和纠错。</li>
+<li>优先复用第三方 SDK 已有能力。未经明确授权不改造，升级仅跟随官方版本且须用户授权。</li>
+<li>减少人的操作。先用已获准的依据，只集中询问会改变行动的关键问题。</li>
+<li>模型原生能力优先。只有明确且可验证的缺口才增加指令、Skill、工作流或编排。模型升级后重新判断其必要性。</li>
+</ol>
+
+<h3 id="s1-8">1.8　Host、Agent、插件及企业各自承担的责任</h3>
+<p>企业有权者决定经营目标、重大取舍、资源和授权。Host 提供可用环境和受控身份。Agent 在有效范围内作专业判断并办到可核查的终点。插件维护者负责通用资料、候选能力的质量和已验证的适用范围。业务系统证明原单状态。能登录、能写入与本次获准是三个独立判断。</p>
+
+<h3 id="s1-9">1.9　与 FDE、三仓及业务产品的关系</h3>
+<p>企业请人解释“为什么退单”时，DBM 对诊断和取舍负责。请人实现“可调库存异常提醒”时，由 FDE 或承接产品负责交付及使用验证。FDE 可以为交付进行独立诊断，DBM 可以为经营判断做一次性计算。同一委托明确一位对最终结果负责的人，遇到跨界缺口按<a href="#app-d">附录 D</a>交回证据，已有调查不重做。</p>
+
+<h3 id="s1-10">1.10　独立使用、联合使用及跨 Agent 协作</h3>
+<p>没有三仓、FDE 或完整信息系统时，从获准的纸单说明、表格、访谈开始，按证据限定结论。同一个 Agent 可使用两种专业能力，多人协作也可分别接手。共享可见的原件位置、判断和未决问题，每次换身份重新核实可见范围与受托权。结论的可读性不依赖另一插件在线。</p>
+
+<h3 id="s1-11">1.11　产品长期价值及需要验证的核心假设</h3>
+<p>产品价值体现在下一次工作。接班人是否少问一次重复问题、提早发现一条足以改判的变化、减少一次误派，扣除新增加的整理和校验后是否仍合算？短期看决策与操作质量，长期看可比经营增量。详见<a href="#s10-12">十项假设</a>。</p>
+
+<h3 id="s1-12">1.12　产品范围与明确排除的能力</h3>
+<p>保留从认知到自主经营的长期目标。当前不预设自建 Agent 运行时、客户交易系统、通用 BI、第四个领域资产仓、数学求解器或跨企业数据中心。插件不授予业务权限，不接管企业裁决。训练基础模型、汇集企业原始数据、部署后台值守均需另行决定和授权。</p>
+
+<h2 id="p2">第二篇　产品使用体验与典型经营场景</h2>
+
+<h3 id="s2-1">2.1　首次进入一家陌生企业</h3>
+<p>用户在当前 Host 中选定企业和获准资料，说出想了解的范围。Agent 先用自己的话确认本次能做到哪里。“我可以看两家店的汇总与脱敏退单，先核实下周订货会最需要哪条证据。未获准联系顾客，不去询问本人。”如果企业身份已明确，就直接工作。若两个同名区域来自不同企业，先解决身份歧义。</p>
+
+<h3 id="s2-2">2.2　只有经营资料，没有明确需求</h3>
+<p>先看最近一次经营复盘和目录，沿一笔结算确认收益由谁取得。Agent 自己选择核对哪笔成功、失败及未登记的需要。交付时让经理同时看到已查范围、发现、下一步和盲区。若只有月报，先交“哪些差异值得查”，给出一份最有用的原件请求，避免让用户重编所有背景。</p>
+
+<h3 id="s2-3">2.3　企业已有明确经营问题</h3>
+<p>“老客贡献下降了吗？”先核两期门店、客群、退货观察窗和口径。若按可比范围重算后下降消失，先解释构成变化，给出能继续沿用的分析范围。若仍下降，再从到店、可售、接待、成交、退货逐段查。原问题只要核数就停在核数。</p>
+<p>同一句“老客贡献下降了吗”，周会核数可用一句结论附原报表位置、时间窗和一个限制。若经理要据此撤店或削减全年投入，应先说明现有差异能否支持这项决定，再交可复算的比较及反证。交付深度由错误后果、决定能否撤回和委托范围共同决定。</p>
+
+<h3 id="s2-4">2.4　企业已经提出具体解决方案</h3>
+<p>“给我一份 AI 导购建设建议。”先辨明是投资判断还是已决方案的实施比较。前者须交出替代选择和投资门槛，后者保留一次有依据的风险提示，继续在获准范围内推进。意见相左时把企业选择与专业意见并列保留。</p>
+
+<h3 id="s2-5">2.5　企业主动寻找新的经营机会</h3>
+<p>在交清现有退单问题的同时，Agent 向获准的一线材料持有人查一笔客户即使拿到合用衣服仍另付费解决的事。读到“另付改衣费”要先核原承诺。若原价已含改衣，先查失约。如果是在约定之外购买整套搭配，再提出独立付费假设。没有外部联系授权时保留内部查证路径。</p>
+
+<h3 id="s2-6">2.6　制定年度、季度及专项经营方案</h3>
+<p>年度经营会保留利润、现金和品牌的优先关系。季度安排明确预算上限、可调整对象及要保留的服务容量。专项会把这些条件落实到下周还可变动的一项选择。若三个计划共用人员，先给出哪项承诺会被挤掉和谁有权取舍。</p>
+
+<h3 id="s2-7">2.7　开展定量经营模拟与资源优化</h3>
+<p>经理说“看看把钱转给 A 会怎样”。Agent 同时交原方案、推荐、次优、不能做的组合以及一个会让推荐翻转的参数。经理应能沿<a href="#s7-8">季度算例</a>复算差额。若只有历史成交率，交情景范围及补证建议，不据此调款。</p>
+
+<h3 id="s2-8">2.8　接受持续经营委托</h3>
+<p>获准持续管理营销预算时，Agent 将实际可动金额、所需经营动作和何时必须转交列明。日常调整在明确权限内完成后汇报。若只是比较额度，交建议即止。没有可靠值守条件时，业务负责人收到可覆盖时段、未覆盖窗口和接手安排。</p>
+
+<h3 id="s2-9">2.9　经营过程中出现突发变化</h3>
+<p>周五 14 时，丙店明确拒绝调货单 D16。按原号核拒绝和占用释放后，获准者可查替代库存。另一笔 D17 只有申请号，查不到接收结果，先防重复派货。两笔单属于不同顾客。经理需要分别知道哪笔还能补救、还差哪份回执以及最迟何时换人处理。下文的<a href="#s4-12">交班</a>和<a href="#s8-13">迟到回执</a>只追 D17。</p>
+
+<h3 id="s2-10">2.10　跨会话、跨人员和跨经营周期接续</h3>
+<p>下一班先看最近到期的承诺。按原号核对未决操作，再重算可用资源。只有旧建议而无依据时，先找原批次、时点和当时限制。接手者在看到后续结果前留下自己的选择及预测，避免把结果写回事前判断。</p>
+
+<h3 id="s2-11">2.11　企业更换 Host、暂停使用及移交</h3>
+<p>企业应能带走可读判断、证据指向、原有适用期、未完成事项和接手责任。新环境先核身份与权限，再试查一笔已知有效记录和一笔已失效旧件。打不开的材料列待核。暂停前说明哪些任务仍可能执行、谁接手、旧入口何时确认停止。卸载插件不能证明业务安排已撤回。</p>
+
+<h3 id="s2-12">2.12　产品如何减少企业人员操作</h3>
+<p>优先把查证结果带给正确的人。“甲店查询的区域报表显示两件，甲店预留占一件，另一件在丙店。我还没有查到该款能跨加盟调拨的依据。请区域合同负责人核这份补充协议是否覆盖此款。”用户只处理一个关键分歧。评价时统计追问次数、解释工时、返工和遗漏，同时核查遗漏是否因少问而增加。</p>
+
+<h2 id="p3">第三篇　专业能力体系与 Skills 设计原则</h2>
+
+<h3 id="s3-1">3.1　四组十项专业能力的整体关系</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>能力组</th>
+<th>专业能力</th>
+<th>能让用户完成的决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业经营认知</td>
+<td>01 自主认知、02 业务建模</td>
+<td>先查哪个领域，哪些关系决定后续行动</td>
+</tr>
+<tr>
+<td>经营咨询与决策</td>
+<td>03 机会发现、04 经营诊断、05 方案设计、06 模拟、07 优化</td>
+<td>是否投入、选什么、什么情况下改选</td>
+</tr>
+<tr>
+<td>经营实施与验证</td>
+<td>08 实施与自主调整、09 价值验证</td>
+<td>现在能办什么，实际发生什么，值不值得继续</td>
+</tr>
+<tr>
+<td>经营智能积累</td>
+<td>10 持续学习与跨企业复用</td>
+<td>下次可以沿用什么，什么已失效</td>
+</tr>
+</tbody>
+</table></div>
+<p>每项能力都可以独立被检验。一次咨询可能只用其中两项。完整性看能否支持经营工作。</p>
+
+<h3 id="s3-2">3.2　模型原生能力与专业增量能力</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>优先使用的载体</th>
+<th>什么时候用</th>
+<th>足够时停在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型原生能力</td>
+<td>理解资料、推理、选路径、编程、纠错</td>
+<td>现有 Agent 可靠办到即止</td>
+</tr>
+<tr>
+<td>专业参考资料</td>
+<td>缺行业背景、反例或评估方法</td>
+<td>能按需读懂原文，不再增加指令</td>
+</tr>
+<tr>
+<td>企业经营工作空间</td>
+<td>需要企业专属、跨期有效的判断</td>
+<td>已有记录足够就引用</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>同样资料下某类专业判断反复遗漏</td>
+<td>只针对可复现的遗漏试最短指导</td>
+</tr>
+<tr>
+<td>专业工具</td>
+<td>算量、精度、复算或反查成本形成明确瓶颈</td>
+<td>现成工具满足时直接复用</td>
+</tr>
+</tbody>
+</table></div>
+<p>十项专业能力描述应当胜任的工作，Skill 数量由实际缺口决定。以下六类是候选验证方向。每一项都允许最终保留为一段参考资料，或因无额外收益而取消。具体反例见<a href="#app-b">附录 B</a>。</p>
+
+<h3 id="s3-3">3.3　专业知识及参考资料的按需使用</h3>
+<p>用户问“所属门店能派单吗”，先找当前报表用途及一笔真实接收，若仍可能混淆，再取手册有关迁档与接单的反例。给出专业依据所在章节及本企业原件。教学案例只帮助提问。原始材料修订后须能发现引用旧说法的交付物。若只见摘录、找不到上下文，就限定使用。</p>
+
+<h3 id="s3-4">3.4　DBM 综合经营助手候选 Skill</h3>
+<p>适用于“先帮我看看”或多方接续。拟补的缺口是过早锁定产品方向，或整套重做已经完成的调查。给 Agent 一项近期承诺和一项长期机会，检验它能否分开推进，交出谁能改变什么及下一证据。单一核数不经过综合入口也可完成。</p>
+
+<h3 id="s3-5">3.5　企业认知与业务建模候选 Skill</h3>
+<p>适用于业务关系多义、规则只对部分门店变化时。用“同店今天有货，为什么不能承诺”检验能否从特定用途还原时间、对象、权责和反例。只有影响判断的关系才值得留下。一条门店说明能解决时不扩建模型。</p>
+
+<h3 id="s3-6">3.6　经营机会发现与诊断候选 Skill</h3>
+<p>针对只分析成交订单或接受用户预设原因的倾向。观察受测者能否在获得统一提示前主动提出另购取证请求，找到后能否区分履约、原约外新增价值与资料不足。只提供一条不成立的线索时，应能主动停止该方向。</p>
+
+<h3 id="s3-7">3.7　经营方案模拟与优化候选 Skill</h3>
+<p>在方案边界或目标冲突时帮助检查基线、边际效果、承诺和机会成本。预算变化后要从原始候选重算，包括此前排除但现在可行的方案。能解释结果成立条件及怎样推翻它才有价值。</p>
+
+<h3 id="s3-8">3.8　自主经营与实施跟踪候选 Skill</h3>
+<p>重点检验“应办未办”和“超范围动作”两类错误。允许内部登记且禁止外发时，要送到正确岗位、核查接收并保护原单。入口会连带外发时，改用已核实的独立内部入口或停在草稿。确定性约束仍由受控环境与原业务入口负责。复测时更换同名人员的收件岗位，另给只准划转、禁止提申请的情形。以原端回执和后续义务判断，详见<a href="#s8-8">具体动作核权</a>。</p>
+
+<h3 id="s3-9">3.9　经营效果验证与学习候选 Skill</h3>
+<p>面对新实绩，先区分算错、执行改变与经营偏差。若原比较方案从未实施，不把预测当作已观测结果。建议应写出下一次选什么、何时改选、哪些经验须限用。换接手者后检验能否据此少犯同类错误。</p>
+
+<h3 id="s3-10">3.10　Agent 自主选择和组合专业能力</h3>
+<p>同一张调拨单，查库存只需核对象和时间，决定能否对外承诺还需核权限与交期，研究是否扩大调拨则要估算经营贡献。Agent 自主切换深度、并行核对独立事实。缺少某项支持时说明影响，利用获准的原件继续其余部分。</p>
+
+<h3 id="s3-11">3.11　专业工具、已有 SDK 及第三方能力复用</h3>
+<p>优先盘点 Host 的文件与计算能力、企业已有计算口径、三仓依据和已验业务产品。可临时试算就保留输入范围与复算说明。若一项口径被多产品长期使用，由 FDE 和责任产品核查稳定供给。SDK 可用性、适用范围、版本和权限分别核实，不假定已安装。</p>
+
+<h3 id="s3-12">3.12　专业指导的增量验证、简化与退出</h3>
+<p>把相同原件交给可查手册的通用 Agent 与加入候选指导的 Agent。若收益只来自多给一句事实，将同一句给两组再比。模型升级后重跑原失败题、同机制新题和反例。没有稳定增益、关键错误增加或维护代价过高，就缩短、合并或退出该支持，保留企业成果。</p>
+<p><strong>模型升级后也重评专用工具。</strong> 先区分辅助判断和必须由环境保证的控制。对前者，在同一新模型、相同资料和权限下分别允许或撤去一项专用工具，保留同等的一般计算环境。用旧错题、未见同类题及不适用的反例，比较关键错误、人工复核、运行耗时和维护成本。与旧模型当时的比较结果对读。若取消预算专用排序工具后仍能稳定识别并列解、共享容量和不适用条件，就可退回现有表格。保留企业原始输入、历史结果和复算办法。身份隔离、原端额度校验、并发和防重始终有效，不参与撤除试验。</p>
+
+<h2 id="p4">第四篇　企业经营工作空间</h2>
+
+<h3 id="s4-1">4.1　企业经营工作空间的定位与所有权</h3>
+<p>企业长期经营认知空间同时承载持续经营工作。企业决定谁可用、保留多久、怎样移交。它可以从现有目录中一段经营判断及几个原件引用开始。插件维护者不因提供软件取得企业经营资料的使用权。换模型或暂停使用后，企业应能独立解释历史选择。</p>
+
+<h3 id="s4-2">4.2　企业、组织、经营范围及访问隔离</h3>
+<p>接手前先辨认企业主体、品牌、区域、任务、期间和访问身份。集团汇总可见不代表加盟商明细可见。两个企业都有“华东区域”时，不能沿用上一家缓存、对话材料或未完成调用。不能隔离时不载入新材料。区分无权限、未接入、查询失败、无匹配四种结果，只有核实覆盖后才能说“范围内没有”。</p>
+
+<h3 id="s4-3">4.3　企业业务模型与经营议题两条主线</h3>
+<p>模型解释企业怎样经营，议题组织围绕一项选择的持续工作。“丙店可否调货”这一关系同时影响缺码补救、营销承诺和季末清仓。“怎样减少缺码损失”这个议题也依赖商品、调度、财务和门店。只维护一处有依据的关系，各议题说明如何使用它。议题可挂起，企业认知仍可更新。</p>
+
+<h3 id="s4-4">4.4　经营委托及持续工作依据</h3>
+<p>委托规定谁让谁在什么条件下做什么。它可以只覆盖一项分析，也可以覆盖多个议题。若“比较下一季营销配置”和“实施本季计划”同时存在，下一季建议尚未获准生效。不能依据同一位经理上季的批准自动续期。委托发生变化时，先找仍在执行的动作。</p>
+
+<h3 id="s4-5">4.5　企业业务认知及长期维护</h3>
+<p>初次只记录能帮助另一人理解选择的关系。示例“截至订货会前，丙店自负库存风险，所查协议未见区域直接划拨依据。本次不计入可承诺数量。协议换版或丙店明确接单时重查。”引用原协议位置和核实范围。下次接手人可以直接检验该判断。</p>
+
+<h3 id="s4-6">4.6　经营问题、机会及经营议题</h3>
+<p>一条线索可附在原任务下。若它需要独立的决定、证据或复查时间，再形成议题。合并重复缺码记录，保留各店不同原因。分开“补救给顾客的既有承诺”和“是否经营收费服务”，防止把补救成本变成新收入。区分待查、调查、待验证、待决、实施、观察、持续改善、暂缓和结束的实际情况，允许直接改判。同一议题的记录可以归并。认知与经验要另核适用条件和反例，参见<a href="#s9-10">经验合并</a>。</p>
+
+<h3 id="s4-7">4.7　经营决策、备选方案及历史依据</h3>
+<p>在得知结果前留下短句。“周五锁货前，拟保持两店总量、调整尺码。备选为跨店借货。若周四查到可按时签收且确有余量，改选借货。商品经理最终决定暂缓加单。”附引用及当时可见时间。事后补算标为重建，不能替代事前预测。</p>
+
+<h3 id="s4-8">4.8　经营实施、异常及未完成承诺</h3>
+<p>每班先查可能失守的原承诺，再看新机会。对正在执行的事项，能回答原号、控制方、上次实际状态、尚占用资源、最晚补救时点和接手人。原系统已有这些信息时只留定位与差异。建议已撤回但旧班表仍能使用，继续按未解决处理。</p>
+
+<h3 id="s4-9">4.9　经营效果、复盘及经验积累</h3>
+<p>一次工作结束时分开交代履约、效果和下一次选择。周六调拨及时到店可以关闭该项交付检查。顾客是否购买、是否退货、是否只是从另一门店转来，仍需另看。只在同类情形再次可用时，才从这次事件中提炼经验。</p>
+
+<h3 id="s4-10">4.10　企业资料、经营证据及专业资产引用</h3>
+<p>引用最少要能让获准接手者复查“哪份依据、哪个版本、哪个范围、何时可见、支持哪句判断”。原件会变且允许保留时，保存必要快照或使用来源方历史版本。无保留权就说明复算限制。只查到资料、实际采用资料、验证资料正确是三种不同事实。</p>
+
+<h3 id="s4-11">4.11　经营认知修订及影响范围追踪</h3>
+<p>例如丙店的新协议仅允许申请部分款式。先核时点和适用范围，再追经营会简报、店内调货表和在途预约中实际用过旧判断的项。给每个受影响入口找到能改它的人。分别核已发现、已通知、已改用、实际结果。只知某份表已改，其他副本仍未核时，回执不能写成全部生效。</p>
+
+<h3 id="s4-12">4.12　跨任务、跨周期及跨 Agent 工作接续</h3>
+<blockquote>
+<p><strong>换班示例</strong>　周五 14 时 05 分，D17 有申请号，未见接单。在途仍占一件，不得另派。Agent 立即查丙店原端，同时请获准的区域值班经理接班。查询需 3 分钟。14 时 08 分仍无结果时，核实经理是否接手。若未接手，立即走备用主管通道，在 14 时 12 分离线前核实接管。若有更早执行的副本，按<a href="#s8-13">最早风险时点</a>另算。不得等到 14 时 15 分才开始查单。甲店另两笔已签收，不受影响。</p>
+</blockquote>
+<p>接班人先核本人的权限和可继续的动作。接手不等于获准改派。明确当前谁有权办理、谁只查证、谁负责下一次回查。原端与交班记录不一致时保留两者，追查仍按旧记录操作的岗位。参见<a href="#s8-13">倒推时限与失败分支</a>及<a href="#app-c">简短交班</a>。</p>
+
+<h3 id="s4-13">4.13　与 FDE 工作空间及现有系统的协作</h3>
+<p>经营侧记“入口把可申请误示为可承诺，影响 D17”。工程侧定位哪个版本、哪种输入可复现及哪些入口已纠正。双方引用同一份获准样例和结果。交付后 FDE 回查产品实际采用，DBM 跟到 D17 履约和下次误承诺变化。产品修复后旧件仍需处理。</p>
+
+<h3 id="s4-14">4.14　最小必要维护、历史保留及退出</h3>
+<p>先利用现有任务记录。只有下一位人员难以复查、同一关系重复解释、变化后影响多个决定或错误代价高，才补充关联。复盘时对无使用去向且维护负担高的整理停止更新，按企业要求保留或处置历史材料。退出时由企业确认可读成果、未决责任和仍在运行的外部安排。参见<a href="#app-c">最小交接示例</a>。</p>
+
+<h2 id="p5">第五篇　企业自主认知与业务建模</h2>
+
+<h3 id="s5-1">5.1　企业没有提出具体需求时如何开始</h3>
+<p>接到经营调查委托后，先寻找近期仍能改变的决定和客户需要的结果。对晴岚而言，一条路径从订货预算走到尺码配置，另一条从顾客要在面试前拿到衣服走到签收。若两条线都指向周五物流截单，就有理由先查这次交接。限于某单核账时不扩大为全公司调查。</p>
+
+<h3 id="s5-2">5.2　企业资源发现与获准使用</h3>
+<p>优先查企业已有的基础介绍、战略预算、经营分析、制度流程、业务系统、原始数据、三仓资产、历史决策和外部经营信息。可能来自直接提供、获准目录、既有专业资产、系统连接、授权访谈及公开调查。先看目录、时效、覆盖与代表样例。系统菜单提示可能开展某项业务，真实使用要查原单。需要员工知识时，先找能解释最近一次例外的人。</p>
+
+<h3 id="s5-3">5.3　十一项企业整体认知维度</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>首次进入时的视角</th>
+<th>晴岚需要回答的问题</th>
+<th>首选核对材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业画像</td>
+<td>哪些是成熟直营店，哪些是加盟和线上渠道</td>
+<td>品牌资料、分渠道门店清单及开业期</td>
+</tr>
+<tr>
+<td>商业与盈利模式</td>
+<td>顾客付款后谁取得收益、谁承担退换和积压</td>
+<td>实际结算与合同</td>
+</tr>
+<tr>
+<td>经营战略与目标</td>
+<td>扩店和保毛利冲突时优先什么</td>
+<td>年度目标和最近预算取舍</td>
+</tr>
+<tr>
+<td>外部商业生态</td>
+<td>商场、供应商、平台和竞争者怎样改变选择</td>
+<td>截单、账期、平台活动及转购原因</td>
+</tr>
+<tr>
+<td>业务全景</td>
+<td>商品、供应链、渠道、会员、财务及外包方如何协作</td>
+<td>交付路径及实际经办人</td>
+</tr>
+<tr>
+<td>价值链与业务流程</td>
+<td>选款到退换结算在哪一步可能中断</td>
+<td>订货、调拨、退单与结算</td>
+</tr>
+<tr>
+<td>核心业务对象与关系</td>
+<td>款式是否细到尺码，会员与购买者是否同一人</td>
+<td>商品档案、小票、账户关联</td>
+</tr>
+<tr>
+<td>组织、权责与经营决策</td>
+<td>谁可申请、拒绝、改派及承担损失</td>
+<td>绩效办法和一次实际拒调</td>
+</tr>
+<tr>
+<td>资源与经营能力</td>
+<td>在需要的时段可用多少货和人</td>
+<td>预留、班次、在途及技能</td>
+</tr>
+<tr>
+<td>信息系统、数据与知识</td>
+<td>哪些靠系统，哪些靠电话或手账</td>
+<td>目录、样表、字典、规则及版本</td>
+</tr>
+<tr>
+<td>经营表现、问题与机会</td>
+<td>毛利下滑、缺货与另购是否有关</td>
+<td>可比月报、询价、未成交及另购记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表供 Agent 检查是否遗漏会改变方向的重要业务。用户可以只给一个起点，未知维度允许留空。</p>
+
+<h3 id="s5-4">5.4　自主选择调查资料、人员及路径</h3>
+<p>当库存金额增长而客诉缺码时，先核一款、一色、一店、一个顾客需要的时段。查到库存表排除预留后是否仍有余量，再决定找商品人员还是调度人员。只有合同解释会改变承诺时才找有权确认者。访谈准备和实际联系分别受权，先集中已有依据，避免多岗重复解释。</p>
+
+<h3 id="s5-5">5.5　从真实业务追踪企业运行机制</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>追踪对象</th>
+<th>从哪里跟到哪里</th>
+<th>对下一步的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成功一笔</td>
+<td>乙店有余量，接单、发货、甲店签收、顾客取货、结算</td>
+<td>核实可复制条件</td>
+</tr>
+<tr>
+<td>失败一笔</td>
+<td>小票退单早于调货到店，原因栏空白</td>
+<td>追承诺时间与退单原因，不能直接归因</td>
+</tr>
+<tr>
+<td>未登记一笔</td>
+<td>店员记得有人问 M 码离开，系统无记录</td>
+<td>另找获准痕迹或建议短期补记，不外推规模</td>
+</tr>
+<tr>
+<td>另购线索 Q11</td>
+<td>取衣已完成，只有面试搭配询价</td>
+<td>追是否付款、买了什么、原权益是否覆盖。此时不计另购</td>
+</tr>
+<tr>
+<td>真实取舍一次</td>
+<td>店长拒绝调出预留货，区域取消原安排</td>
+<td>核谁能否决、谁最终承担承诺</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上是模拟材料应呈现的差异。现场没有取得原件时，保留线索和缺口，不补造交易。</p>
+
+<h3 id="s5-6">5.6　探索性数据分析与业务证据验证</h3>
+<p>DBM 可在获准环境里用表格、现有工具或一次性脚本独立开展探索。比较同款同码的可售时段、缺货时段、到货和退货。先查一行是库存快照还是变动流水，快照不能跨日简单相加。对同一交易的多个回执去重，保留无法匹配的项。脱敏汇总够用就不读取个人明细。稳定供给和正式产品另按<a href="#app-d">协作分工</a>办理。</p>
+
+<h3 id="s5-7">5.7　认知状态、冲突及关键未知</h3>
+<p>乙调甲签收是<strong>已确认事实</strong>。退单与等待有关是<strong>初步推断</strong>。加盟商一般买断是<strong>行业假设</strong>。库存有货与现场无货是<strong>存在冲突</strong>，先对齐时点、权属与可售口径。未登记离店总数是<strong>暂时未知</strong>。若双方对事实一致却对服务成本分摊有异议，应交有权者取舍，增加数据不能解决利益分配。</p>
+
+<h3 id="s5-8">5.8　初次企业认知的完成条件</h3>
+<p>请接手者讲清盈利与风险、领域协作、真实业务经过、问题调查路径、优先机会及证据边界。若能指出先查哪一步和什么会改判，剩余未知不影响下一步，就暂停全景调查。首次成果应能同时读到整体经营认知、业务全景、资源位置、问题与机会、下一步建议，可以是一封回信。</p>
+
+<h3 id="s5-9">5.9　通用、行业及企业三个层次的业务模型</h3>
+<p>通用层提出“谁承担库存风险，谁有权承诺”。服饰零售参考提供直营、买断、联营等变体，以及跨店退货和服务责任反例。晴岚用具体合同和执行记录确定当地关系。兼有生产和电商能力的企业可组合不同领域参考。没有成熟行业资料也能从本地证据起步。</p>
+
+<h3 id="s5-10">5.10　八类企业业务模型视角</h3>
+<div class="tablebox"><table class="two">
+<thead>
+<tr>
+<th>视角</th>
+<th>用同一笔调货解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业整体经营</td>
+<td>门店成交能为谁带来净贡献</td>
+</tr>
+<tr>
+<td>业务领域</td>
+<td>商品、供应链、门店和财务怎样协作</td>
+</tr>
+<tr>
+<td>业务流程</td>
+<td>申请、受理、发货、签收、取衣和结算</td>
+</tr>
+<tr>
+<td>业务对象与关系</td>
+<td>哪一件货、哪一份预留、哪一个服务承诺</td>
+</tr>
+<tr>
+<td>组织、权责与资源</td>
+<td>谁能拒绝，谁有工时，谁担运费</td>
+</tr>
+<tr>
+<td>经营决策</td>
+<td>接单、调货、延期、替代或放弃</td>
+</tr>
+<tr>
+<td>经营影响关系</td>
+<td>缺码如何经由等待和取消影响贡献</td>
+</tr>
+<tr>
+<td>经营模拟与优化</td>
+<td>额外调拨的净收益何时高于本地留货</td>
+</tr>
+</tbody>
+</table></div>
+<p>一段获准记录可服务多个视角。深入具体领域时再用方法论 §2.3 的十二个候选问题检查商业模式、战略目标、生态、领域、对象关系、角色权责、流程、事件状态、规则约束、决策、资源能力和结果影响。无需按两套清单重复填报。</p>
+<p>深入时优先发展<strong>经营决策模型、经营影响关系模型、经营模拟与优化模型</strong>。前者限定谁能改变什么，中间一层判断行动如何影响结果，最后一层比较在什么条件下值得改选。三者可共用同一段说明，不要求分别建库或做成三个工具。</p>
+
+<h3 id="s5-11">5.11　L0～L4 渐进式业务建模</h3>
+<p>L0 描述总部与渠道如何获利。L1 找到商品、调度、门店和结算。L2 还原“账面有货却未能交付”。L3 选择借货、加单或调整承诺。L4 推演额外调拨成本和可能避免的退单，并用实绩验证。只影响外围条件的领域可停在 L1。通过模型完成描述、解释、诊断、推演和改善，深度由经营选择决定。</p>
+
+<h3 id="s5-12">5.12　自然语言与结构化表达</h3>
+<p>一条自然语言判断足够时写明“丙按新约可申请部分商品，尚须丙确认”。若多次跨店查询、精确关联、频繁变更、影响多项决定、需要计算或误判代价高，可逐步表达为下表。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>对象与范围</th>
+<th>当时适用条件</th>
+<th>可以判断</th>
+<th>仍需核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直营乙店，普通商品</td>
+<td>区域可调，扣除已预留</td>
+<td>可查调出余量</td>
+<td>实际接单、物流截点</td>
+</tr>
+<tr>
+<td>丙店，新约前</td>
+<td>已查范围无直接调拨依据</td>
+<td>不计入可承诺量</td>
+<td>是否另有单笔约定</td>
+</tr>
+<tr>
+<td>丙店，新约后，约定款</td>
+<td>允许申请，店方保留拒绝权</td>
+<td>可向有权者建议申请</td>
+<td>本单回执、送达时间</td>
+</tr>
+<tr>
+<td>其他加盟店</td>
+<td>不能从丙店协议推断</td>
+<td>维持当地已核关系</td>
+<td>未核部分继续待查</td>
+</tr>
+</tbody>
+</table></div>
+<p>若维护表格没有降低误判与反查成本，退回原件加简短说明。结构化表达不预设数据库或对象体系。</p>
+
+<h3 id="s5-13">5.13　经营影响关系及因果假设</h3>
+<p>售价下降在单位成本不变时降低单件毛利，这是计算关系。促销期间销量增加是观测。降价刺激了额外需求、提前了下一季消费，都是待检验机制。比较同类商品和完整观察期，检查缺货、季节及其他活动。若竞争活动和缺货完全重叠，保留未决，先找能区分两者的低成本证据。</p>
+<p><strong>把三个视角用于同一笔调货选择。</strong> 假设 D17 申请前，甲店能提出请求，丙店有权拒绝。顾客等待会增加退单风险是待验证机制。若成功按时调到能保住 200 元净贡献，新增运费和本地机会成本合计 60 元且一旦启动即发生，其他结果相同，则相对不调货，因本次调货而保住交易的概率必须高于 30% 才有正期望增量。30% 时持平。该概率须有可比证据，不能拿接单率代替。证据不足时只交临界条件，已有预留或权属不允许时先排除。该推演不能替代 D17 的受理、发货和到货回执。</p>
+
+<h3 id="s5-14">5.14　历史、现状、目标及待验证假设</h3>
+<p>历史为新约前丙无已核调货申请路径。现状为新约生效后仅约定款可申请。目标为总部希望未来统一调度。假设为统一调度可能减少缺码损失。批准未来目标不会改变今天的库存权属。关系发生时间、记录进入系统的时间和决策者实际可见时间分开保留。</p>
+
+<h3 id="s5-15">5.15　企业业务变化、认知修正及影响分析</h3>
+<p><strong>没有人通知换约时。</strong> 受托 Agent 在下次订货会准备或获准的周期调查中，先从待决选择回看上次引用的来源。比对允许访问的协议目录、版本、适用期间和新增补充件。晴岚目录出现新附件，标题未改，正文允许丙店部分款式申请。核签署主体、生效日和例外后，修正申请资格，仍须另查实际接单。把拟承诺的 D17 与不在清单的款式各挑一笔，核前者能否申请，后者是否仍按旧约。</p>
+<p>若新增来源与旧约冲突，先核效力和适用范围。已过期只保留历史解释。若文件拒读、目录缺页或连接失败，限定为当前无法核实，暂停依赖该条件的新承诺，保留核实责任。用已获准原件继续无关工作。对未获持续授权或无唤醒能力的情形，注明下一次能检查的机会，不声称持续监测。</p>
+<p>发现新约后只更新涉及的主体、款式和期间。查简报、门店答复、调拨队列和经营测算是否实际使用受影响关系。发现原系统把所有加盟店标成可调，先保护未履约承诺，交产品方纠正。接班时抽查一笔应停和一笔仍应继续的业务，防止过度修正。</p>
+
+<h3 id="s5-16">5.16　与 DDA、DKA、DOA 的专业边界</h3>
+<p>DDA 维护数据事实和快照，DKA 维护专业定义、规则、例外与反例，DOA 维护机器可识别的语义关系和约束。DBM 解释这些依据怎样改变经营取舍。专业资产暂缺可用本次获准依据形成局部判断，注明时点与限制。正式化后引用相应用途和版本，旧结论仍按当时依据解释。</p>
+
+<h2 id="p6">第六篇　主动经营发现与独立经营咨询</h2>
+
+<h3 id="s6-1">6.1　响应企业需求与主动发现经营机会</h3>
+<p>第一次进场、日常工作发现异常、合同或市场变化、获准周期性调查都能触发主动发现。即使没有新指令，受托 Agent 也可在委托时段和资源内重新评估。若仅有人让核一张表，先交清该表。可能超出任务的机会只作提示。已充分否定且条件未变的建议不反复推送。例如只在目录替换补充协议，不发提醒。下一次获准工作时，应能自行发现变动、给出受影响单号和不受影响的反例，见<a href="#s5-15">经营认知更新</a>。</p>
+
+<h3 id="s6-2">6.2　八类经营问题及机会发现方向</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>从哪里看</th>
+<th>晴岚看到什么</th>
+<th>先找能改变判断的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标差距</td>
+<td>营收目标未达</td>
+<td>同店、同口径拆分客流与转化</td>
+</tr>
+<tr>
+<td>流程损耗</td>
+<td>退款早于到货</td>
+<td>原承诺、实际签收及取消原因</td>
+</tr>
+<tr>
+<td>资源配置</td>
+<td>两店一边缺码一边积压</td>
+<td>同时段可售、权属、物流</td>
+</tr>
+<tr>
+<td>经营决策</td>
+<td>预算按门店数均分</td>
+<td>追加一档的真实效果</td>
+</tr>
+<tr>
+<td>客户未满足的需求</td>
+<td>买后到别处配套</td>
+<td>顾客实际另购了什么</td>
+</tr>
+<tr>
+<td>能力的新用途</td>
+<td>专业顾问上午有空</td>
+<td>需求时段是否吻合</td>
+</tr>
+<tr>
+<td>外部商业生态</td>
+<td>商场变更营业时间</td>
+<td>末班接待与员工可用时间</td>
+</tr>
+<tr>
+<td>跨行业机制</td>
+<td>借鉴订阅服务</td>
+<td>次期需求、续费及未来履约义务</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="s6-3">6.3　从未登记需求及客户另购行为发现价值</h3>
+<p>首次取证时，主动寻找成交表以外的结果。分别追未成交询价、被拒需求和成交后另购。先保留当时能证明的范围，再用新证据改判。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>所见证据</th>
+<th>现在能说什么</th>
+<th>不能据此推断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q11，取衣后询问面试搭配价格</td>
+<td>有明确使用场合和询价线索</td>
+<td>尚未证实付费，不能计成交</td>
+</tr>
+<tr>
+<td>Q11，后续获准核对本人另付的搭配服务收据，匹配时间和内容</td>
+<td>该次付费属实</td>
+<td>是否本应由原商家提供，仍查原约</td>
+</tr>
+<tr>
+<td>Q11，原合同及当期权益只含改衣，另付事项是整套衣橱搭配</td>
+<td>确认这一单属于原约外另购，值得查类似需求</td>
+<td>不能推出稳定需求、续费或本企业可获得的收入</td>
+</tr>
+<tr>
+<td>Q12，已付款修改裤长，原权益已包含</td>
+<td>优先追履约、补偿和重复收费</td>
+<td>不列新增业务收入</td>
+</tr>
+</tbody>
+</table></div>
+<p>若只能拿到第一行材料，就停在询价线索。后续取得收据不能追溯记为首次已发现付款事实。禁止联系顾客时只使用获准的内部证据。</p>
+
+<h3 id="s6-4">6.4　现有经营改善与新业务创新</h3>
+<p>改善线可延长免费预约，创新线可比较按次顾问、会员权益、订阅及企业团体着装。逐一核谁付钱、谁验收、谁兑现未来服务。顾客唯一困难若是晚间无号，先比较挪班。只在面试前有一次需要，即使愿付单次费用，也不足以支持订阅。若企业采购方愿为多人统一形象付款，再核采购预算与批量交付条件。</p>
+
+<h3 id="s6-5">6.5　经营线索、假设、议题及持续演进</h3>
+<p>一位顾客另购是线索，顾客可能为搭配付费是假设，“应否试办付费搭配”才是要作选择的议题。按次收费是方案，有权者批准两店试办是决定，安排某场服务才是任务。没有试办权时，停在验证建议。若因晚间缺人挂起，等增加晚班时重查。若因客户无新增需要而否定，增班本身不构成重启理由。</p>
+
+<h3 id="s6-6">6.6　调查优先级、改善优先级与实施优先级</h3>
+<p>今天只有一小时。先保护 D17 的交期，同时由获准人员核对两店库存。下周锁货的取证价值高于半年后可调整的租约。另购机会潜在价值高，但先对照询价内容与原合同核是否属于已有权益。比较经营价值、证据基础、可干预性、错过时点的代价、调查成本和战略相关性。先查哪条证据、优先解决哪个问题、今天获准做哪一步可以有三个答案。</p>
+
+<h3 id="s6-7">6.7　从企业原始诉求追溯经营目标</h3>
+<blockquote>
+<p>“最近销售不好，导购不会搭配。准备花 200 万元做 AI 导购，帮我定建设方案。”</p>
+</blockquote>
+<p>将盈利改善、成交率下降、顾客未买到合适商品、导购能力不足、提高接待质量、开发搭配推荐分别放回目标、现象、问题、原因假设、改善方向和产品需求。先查企业是否还在选择投资方向。若已决，明确本次可以重选哪些范围、哪些只能提示。</p>
+
+<h3 id="s6-8">6.8　七类经营诊断方向</h3>
+<p>假设年度基线使用同一批 100 家直营店的两个可比年度，客流各 100 万人次，每次成交平均 500 元，每一成交人次按一单计算，转化率从 25% 降到 22%。销售从 12,500 万元降到 11,000 万元。按两期均为 50% 的毛利率，毛利从 6,250 万元降到 5,500 万元。差额 750 万元描述账面变化，能挽回多少待查。</p>
+<div class="tablebox"><table class="two">
+<thead>
+<tr>
+<th>诊断方向</th>
+<th>支持或推翻导购假设的调查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据与度量</td>
+<td>核客流设备及重复进场处理，两期统一分母</td>
+</tr>
+<tr>
+<td>客户与市场</td>
+<td>分商圈比较促销、客群及消费意图</td>
+</tr>
+<tr>
+<td>商品与服务</td>
+<td>在同款同码有货期间再看试穿和成交</td>
+</tr>
+<tr>
+<td>流程与执行</td>
+<td>区分无人接待、已接待却未成交和超时取消</td>
+</tr>
+<tr>
+<td>资源与能力</td>
+<td>查高峰等候、资深人员与有效服务时间</td>
+</tr>
+<tr>
+<td>组织权责与激励</td>
+<td>查跨店服务谁得业绩、拒绝是否有实际代价</td>
+</tr>
+<tr>
+<td>战略与商业模式</td>
+<td>判断门店是否转为体验渠道，成交是否转到线上</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="s6-9">6.9　多种原因假设及反例验证</h3>
+<p>假设有货且获得接待时，资深导购表现稳定，新人只在复杂搭配中偏弱。缺货期和排队时段也出现大量放弃。这支持先区分供给、容量和能力。若新人只被安排在最忙班次，现有对比不能独立识别技能差异。再找同一货品、相近客流和不同班次的交叉对照。区分已核事实、关联、假设、受支持的机制、限定范围内排除的解释及经干预验证的效果。</p>
+
+<h3 id="s6-10">6.10　多来源认知冲突及真实利益关系</h3>
+<p>财务希望压库存，商品担心缺码，店长说调货会损害本店提成。先让三个说法指向同一款、同一天、同一订单。若各自口径都正确，按全企业增量比较保留、调出和补货，并把成本归属交有权者裁决。若订货只按销售目标考核而积压损失另算，诊断要从现象与差异深入原因、组织机制和商业模式。</p>
+
+<h3 id="s6-11">6.11　经营目标分解与指标驱动关系</h3>
+<p>本例从“退货后贡献”往下追至有效客流、服务覆盖、可售尺码、成交、客单、折扣和履约成本。对每条影响说明时间窗和证据。客流乘转化率乘客单价是本例可核算的恒等关系。培训提高转化率则待检验。门店收入增长同时可能挤占线上成交，集团层要消去内部转移。</p>
+
+<h3 id="s6-12">6.12　独立评价用户提出的解决方案</h3>
+<p><strong>单独的投资试算。</strong> 建设投入 200 万元，每年运维 40 万元，要求两年简单回收。假设两年效果稳定，无折现、税费、残值和爬坡期影响。每年需新增贡献 200 ÷ 2 ＋ 40 ＝ 140 万元。假设每单 500 元，扣除相关增量变动成本后贡献率为 50%，每单贡献 250 元。每年需真正新增 5,600 单，折合新增销售 280 万元。历史毛利率与假设增量贡献率恰好同数，后者仍需单独取证。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>年度有效覆盖</th>
+<th style="text-align: right;">覆盖客流</th>
+<th style="text-align: right;">覆盖人群转化率至少提高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td style="text-align: right;">100 万人次</td>
+<td style="text-align: right;">0.56 个百分点</td>
+</tr>
+<tr>
+<td>50%</td>
+<td style="text-align: right;">50 万人次</td>
+<td style="text-align: right;">1.12 个百分点</td>
+</tr>
+<tr>
+<td>30%</td>
+<td style="text-align: right;">30 万人次</td>
+<td style="text-align: right;">约 1.87 个百分点</td>
+</tr>
+<tr>
+<td>20%</td>
+<td style="text-align: right;">20 万人次</td>
+<td style="text-align: right;">2.80 个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议暂缓一次性全面投入。</strong> 先比较补货、改班、新人培训、已有商品资料搭配通用工具、局部 AI 辅助及组合措施。若 AI 只触及 30% 客流，须查扣除自然成交、渠道转移和退货后能否达到相应门槛。覆盖按实际可影响人群计算，不能把已含采用不足的效果再乘一次采用率。若战略目标另有长期价值，单列依据和企业愿付代价。</p>
+
+<h3 id="s6-13">6.13　跨经营议题的资源冲突及综合判断</h3>
+<p>付费搭配、老客召回和正常接待都想用同一名资深顾问。假设周六总共 8 小时，已有预约需 5 小时，还可安排 3 小时。搭配试办 2 小时、召回 2 小时不能同时满足。若都能缩短，重算每项损失。不能拆分时比较只做一项或改期。客户底线不明时列出取舍交企业决定。用同一资源的时间占用和同一顾客的增量只计算一次。</p>
+
+<h3 id="s6-14">6.14　低成本取证及经营试验设计</h3>
+<p>先查原合同、被拒询价和已有记录。只有改变做法才可区分时，提出有限试验。以导购为例，有货且服务能力相近的门店按历史表现配对，在获准且可隔离的单位分配原做法、培训或 AI 辅助。若人手跨店共享，改按区域或班组分配，记录交叉污染。另行检验补货与排班，避免全部措施同时改变又只归功于软件。</p>
+<p>事前确定合格范围、主要指标、实际可识别的最小差异、样本把握程度、体验底线、退货观察窗及停试条件。记录分配、实际采用、拒绝和取消，按原分配比较，同时解释未执行。样本太少只验证能否交付。授权仅限分析时只交试法。若新增服务挤占既有承诺，先保护承诺，标记比较条件已变。</p>
+
+<h3 id="s6-15">6.15　经营咨询意见、企业裁决及后续工作</h3>
+<p>决定咨询深度时先看影响金额、可逆性、对外承诺、证据可信度和最晚裁决时间。交付到足以支持本次取舍，资料不够就限制结论。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>同一句“导购转化下滑怎么办”</th>
+<th>给谁及交什么</th>
+<th>决定前最少要弄清什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>次日晨会，核数据</td>
+<td>店长收到短答和可查原表</td>
+<td>同店、时段、分母、退款窗口是否一致，差异是否仍在</td>
+</tr>
+<tr>
+<td>可撤回的小范围改班</td>
+<td>区域负责人收到对比表和停止条件</td>
+<td>忙班偏差、预约底线、可调资源、对照和何时恢复</td>
+</tr>
+<tr>
+<td>200 万元投资或长期承诺</td>
+<td>有权者收到裁决摘要及复算依据</td>
+<td>不投、改班、培训和局部试用的代价，反证、门槛、最坏后果及何时改选。独立复算前不下确定性财务结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>明确本次推荐、未排除的原因、下一步和需裁决的范围。企业若决定按战略推进，保留专业分歧和新目标。确有产品工作再向 FDE 交可验收的用途及例外。投资决定本身不会同时授予采购、部署或对客操作权限。</p>
+
+<h2 id="p7">第七篇　经营方案设计、模拟与自主优化</h2>
+
+<h3 id="s7-1">7.1　从经营问题形成可选择的行动</h3>
+<p>季度经营会上，总经理给出华东 100 家直营门店和 500 万元营销上限，要求改善老客净贡献、保护已约服务。先找可改变的决定，包括选哪类客户、是否优惠、服务时段和资源投向。确认预算可留空，线上与丙店不在本次配置集合。若合同要求必须履行某批服务，先扣除承诺，再排余量。</p>
+
+<h3 id="s7-2">7.2　维持现状、最小改善、深度改善与创新</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>选择</th>
+<th>最小比较单位</th>
+<th>先核的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>维持原有按店均分</td>
+<td>预算与原客群</td>
+<td>原安排今天是否仍可行</td>
+</tr>
+<tr>
+<td>最小改善</td>
+<td>改时段、去重复、用已有能力</td>
+<td>省下的工时能否实际转用</td>
+</tr>
+<tr>
+<td>深度改善</td>
+<td>按边际收益重配预算</td>
+<td>参数是否适用于新增客群</td>
+</tr>
+<tr>
+<td>创新</td>
+<td>顾问服务或新会员权益</td>
+<td>是否新增价值，有无交付能力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>独立的按次服务试算。</strong> 假设收费 199 元，新增人工 60 元、其他直接成本 20 元、机会成本 40 元，单次净贡献 79 元，月新增固定成本 3,000 元。需 38 次才不亏，完成 50 次净增 950 元。若机会成本升至 80 元，单次仅余 39 元，50 次净损 1,050 元。先查可用时段与真实付费选择。原权益已含服务时不按此模型再次收费。</p>
+
+<h3 id="s7-3">7.3　企业经营目标及多目标取舍</h3>
+<p>在预算和客户约束内最大化企业净增量。若负责人要求门店等待不得恶化，需明确现行口径、观察时段和可接受范围。无法确认时保留服务底线待核，供内部比较。若品牌、客户关系与利润无法用共同权重表达，报告不被其他方案全面超越的选择，以及改善一项目标要放弃多少另一项目标。</p>
+
+<h3 id="s7-4">7.4　经营计算模型的自主建立</h3>
+<p>每组选一个预算档。全企业预计增量净贡献等于各组相对不追加营销的增量毛贡献，减去新增营销、履约和被挤占业务的净损失，再扣未在分组中计入的共同成本。下表假定互不挤占、没有额外共同成本，金额已扣除上述成本。若客户跨组或共用人员，先按实际对象去重并加入共同约束。不能把净额再减一次预算。</p>
+
+<h3 id="s7-5">7.5　决策变量、经营参数及资源约束</h3>
+<p>教学输入按季度计算，单位均为万元。A 有 20 家店，B 有 40 家，C 有 40 家。每组每档列“投入 / 预计净增量”。原配置是每店 5 万元。所有候选已假定通过服务和资格筛选，此假定仅供演算。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">不追加</th>
+<th style="text-align: right;">第一档</th>
+<th style="text-align: right;">第二档</th>
+<th style="text-align: right;">追加到第二档多获得</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">100 / 30</td>
+<td style="text-align: right;">200 / 48</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">200 / 44</td>
+<td style="text-align: right;">300 / 52</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">100 / 12</td>
+<td style="text-align: right;">200 / 8</td>
+<td style="text-align: right;">−4</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="s7-6">7.6　八类经营模拟能力</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>选择哪一种</th>
+<th>可回答的局部问题</th>
+<th>最容易忽略的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定性推演</td>
+<td>从甲借人后谁接正常预约</td>
+<td>双方的时段与技能</td>
+</tr>
+<tr>
+<td>财务模拟</td>
+<td>收费服务保本需要几单</td>
+<td>退款及挤占</td>
+</tr>
+<tr>
+<td>情景分析</td>
+<td>门店关闭一周怎么办</td>
+<td>已作承诺</td>
+</tr>
+<tr>
+<td>敏感性分析</td>
+<td>A 的增量低到多少会换组</td>
+<td>比较对象也会变</td>
+</tr>
+<tr>
+<td>概率模拟</td>
+<td>多大可能净损失</td>
+<td>分布依据及参数共同变化</td>
+</tr>
+<tr>
+<td>流程与容量模拟</td>
+<td>高峰等候会不会增加</td>
+<td>到达分布、服务时间与优先顺序</td>
+</tr>
+<tr>
+<td>动态经营模拟</td>
+<td>本月促销会否提前下月消费</td>
+<td>观察期与重复顾客</td>
+</tr>
+<tr>
+<td>策略对照推演</td>
+<td>谁会因为干预才回购</td>
+<td>对照可比性和真实执行</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="s7-7">7.7　数据证据充分程度及模拟边界</h3>
+<p>只知道经营关系时做定性推演，有成本数据可算回收条件，参数有合理区间可做情景分析，目标、约束与增量依据可信时才做定量推荐。持续反馈和授权具备后才滚动调整。只见历史回购概率时，可估算规模、提出留组办法，不能把自然购买倾向当作发券增量。</p>
+
+<h3 id="s7-8">7.8　Agent 自主选择计算及优化方法</h3>
+<p>少量候选直接比较或枚举。可拆资源且边际效果有依据时做边际分析。约束近似线性可考虑线性规划，有整班整店等选择时可用整数规划。价格反应非线性时考虑非线性优化，多期补货可考虑动态规划。组合过大可用启发式搜索。重要参数不稳定时比较随机或稳健优化。多目标保留取舍，复杂排队可采用仿真优化。选法服从证据、算量和截止时点。</p>
+<p>本例完整枚举 3 × 3 × 3 ＝ 27 种。超预算的四组分别为（100，300，200）、（200，200，200）、（200，300，100）、（200，300，200）。余下 23 种。固定 C 档后，分别比较 A、B 全部九个搭配，剔除超支项，可得下表。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>C 投入</th>
+<th style="text-align: right;">可行数</th>
+<th style="text-align: right;">该档最佳 A / B</th>
+<th style="text-align: right;">三组净贡献合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">200 / 300</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>100</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">200 / 200</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>200</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">100 / 200</td>
+<td style="text-align: right;">82</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么第二名是 100 万元？</strong> 固定 C 为 100 时，八个可行组合的净贡献从高到低为 104、94、86、64、60、56、42、12。除冠军外，最高为 A 投 100、B 投 300 的 94。其余两档的上限分别为 100 和 82，因此没有藏在冠军同档的更高次优。C 为 0 时只有 A、B 同取第二档达到 100。</p>
+
+<h3 id="s7-9">7.9　已有专业工具及计算环境复用</h3>
+<p>这张小表可直接复算。扩大到逐店逐时段时，先查企业已有程序、版本、输入口径和过去的反例。可用现有表格、脚本、统计库或求解器时先在小例上对照。保留输入时点、参数来源、排除理由、精度和未覆盖情形。无可靠工具或超出时限时降为有限候选比较，披露范围。</p>
+
+<h3 id="s7-10">7.10　边际收益、机会成本及决策临界条件</h3>
+<p>原按店均分（100，200，200）得 30＋44＋8＝82。推荐（200，200，100）得 48＋44＋12＝104，多 22，约提高 26.8%。两者均用满预算。只用 400 的（100，200，100）也得 86，值得保留给重视现金的负责人。第二高组合（200，300，0）得 100，与最佳差 4。</p>
+<p>若 A 第二档相对第一档的额外贡献为 x，推荐的净贡献是 86＋x。将同一笔钱改投 B 的（100，300，100）为 94。x＝8 时并列，x＝5 时后者占优。原来的第二名也依赖 x，不能只盯住最初的第二名。证据跨越临界点时，先核追加客群的真实响应和容量。</p>
+
+<h3 id="s7-11">7.11　跨领域资源竞争及企业整体优化</h3>
+<p>假设同时试办顾问服务时，A 第二档需要挤掉另一个议题的净贡献 12 万元，且该损失未计入旧表、其余方案不受影响。有效追加贡献就从 18 变成 6。重新比较应选（100，300，100）。若挤占的是不能牺牲的已约服务，直接排除冲突组合，不能用更高利润冲抵。</p>
+
+<h3 id="s7-12">7.12　经营试验、因果证据及模型验证</h3>
+<p>先查历史上多给一档的对象怎样选择。若店长只挑了最有把握的顾客，不能外推。可建议对可比新增客群保留原做法作为参照，事前核接触资格及可用名额。试验窗口内保护参照组。如经营安全要求中止，先止损并保留变化时点、受影响分组和不能再回答的问题。</p>
+
+<h3 id="s7-13">7.13　独立复算、反例和最优性证明</h3>
+<p>从原始档位独立看追加的每万元净贡献，A 首档 0.30、B 首档 0.22、A 追加 0.18、C 首档 0.12、B 追加 0.08、C 追加 −0.04。前四段预算正好 500 且满足先后条件，净增 30＋44＋18＋12＝104。即使允许把各段按比例拆分，这个上界也能被整档组合达到。这个校验只适用于本例，不能把排序法当作任意组合问题的证明。</p>
+<p>再核预算、资格、重复客户、边界与并列解。独立复算从原数开始，不能照抄推荐表小计。关键差异未解释前，不按该排序下发。只有完整枚举或有效界限等足以证明时才称范围内最优。有差距保证才称近似最优。否则称当前找到的最佳可行解或推荐。</p>
+
+<h3 id="s7-14">7.14　经营推荐、备选方案及改判条件</h3>
+<blockquote>
+<p>本季建议 A、B、C 各投 200、200、100 万元。在三组、三档和给定估计下，净增 104 万元，比原分配多 22 万元。若 A 的第二档仅多带来 8 万元，改投 B 与继续投 A 持平。先查额外人手能否兑现。逐店拆分和新渠道仍未比较。以上是条件性建议，尚无动款事实。</p>
+</blockquote>
+
+<h3 id="s7-15">7.15　探索性模型与正式产品能力的衔接</h3>
+<p>DBM 可独立完成一次经营计算。下次复算若只需换一张表，直接沿用。多区域反复因退货口径、共享工时或版本变化出现错误时，给 FDE 一组正常、冲突、并列及不可行例，说明经营用途、例外和验收条件。专业资产由相应责任方维护。FDE 交回能力、成本、周期及失败范围，DBM 重新比较沿用、局部补足和正式建设。</p>
+
+<h2 id="p8">第八篇　自主经营实施与持续经营</h2>
+
+<h3 id="s8-1">8.1　经营分析、咨询、实施及持续经营四种模式</h3>
+<p>分析交可复核的事实和限制，咨询增加推荐、备选和改判条件，实施跟到实际生效及承诺，持续经营再承担观察、复查和调整。一个企业可同时委托调拨分析、导购咨询、一次获准内部提交和持续预算管理。不能用其中最高的自主程度覆盖其他工作。</p>
+
+<h3 id="s8-2">8.2　经营委托及十项授权参考维度</h3>
+<p>以下沿用<a href="#s7-14">季度推荐</a>的基础情形。假设已核定 A 有独立容量，不发生 §7.11 另设的 12 万元挤占损失。晴岚有权者批准 200 / 200 / 100 的季度配置。预算负责人在原决定生效后给出以下模拟委托。</p>
+<div class="tablebox"><table class="two">
+<thead>
+<tr>
+<th>维度</th>
+<th>本例约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标</td>
+<td>在服务底线内提高季度老客净贡献</td>
+</tr>
+<tr>
+<td>业务范围</td>
+<td>华东指定 100 家直营店，限 A、B、C 之间</td>
+</tr>
+<tr>
+<td>经营对象</td>
+<td>现有获准营销计划的可用额度</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>本季度有效，撤回即重查</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>上限 500 万元，保护已耗、已承诺及在途占用</td>
+</tr>
+<tr>
+<td>决策</td>
+<td>可自主选择未占用额度的调整方向</td>
+</tr>
+<tr>
+<td>执行</td>
+<td>指定受托 Agent 可经预算入口直接划转，并查本人办理事项的回执。不含另行发起申请、更正、撤回、付款、发券或触达</td>
+</tr>
+<tr>
+<td>约束</td>
+<td>同一调整事项最多 30 万元，禁止拆分，保护原预约、客户资格和对照</td>
+</tr>
+<tr>
+<td>例外与停止</td>
+<td>余额不一致、权限变化或服务底线受威胁时暂停受影响动作，交预算负责人</td>
+</tr>
+<tr>
+<td>监督</td>
+<td>可向预算负责人内部报告例外，按周汇报。无法继续监看时交指定值班经理并核接手。报告不得触发审批或执行</td>
+</tr>
+</tbody>
+</table></div>
+<p>这十项是检查遗漏的参考。已有有效委托能回答就不再索取。不能推断新的收件人、授权期或副作用许可。</p>
+
+<h3 id="s8-3">8.3　五类经营权限的分别判断</h3>
+<p>查余额需信息访问权，测算需相应分析权，决定哪组增加需决策权，提交预算变更需执行权，后续周期无人再次提示时继续运行需持续委托与实际唤醒条件。每次检查委托人是否有权、受托者及对象是否匹配、时间是否有效、实际入口能否限制和核实动作。缺一项只停受其影响的动作。</p>
+<p><strong>逐个动作核权。</strong> 先说清谁以什么身份、对哪笔业务、向哪个岗位或系统、提交什么内容、希望改变到哪个状态，再核收件范围、实际连带动作、期限和剩余额度。一次委托可预先覆盖多步，已明确的步骤自主执行。换通道、换收件方或多出外发、冻结、收费等后果时，重新判断新增部分。技术按钮和人的职位都不能补足缺失的业务授权。</p>
+
+<h3 id="s8-4">8.4　Agent 自主制定经营计划</h3>
+<p>季度先定总目标与原方案，月初核实际支出及后续承诺，每周比较仍可选择的安排，营业日前后查关键回执，人员和资格突变时优先核例外。频率按业务窗口和 Host 现实能力设定。若不能按期查证，提前明确由谁接续。计划可改，原预测和当时依据保留。</p>
+
+<h3 id="s8-5">8.5　已有业务产品发现、选择及调用</h3>
+<p>先核算哪个已有入口能办到哪个状态。预算工具可能只能提出申请，保存营销任务可能自动发券。以获准的产品说明、真实身份下可查的权限和无副作用样例核对。不能用真实客户试发来测试副作用。若只获准额度调整且入口会触达客户，停在方案，找独立获准的预算入口。直接划转、递交审批、向负责人报告异常是不同动作。入口名称相同也应核实提交后究竟生成什么。</p>
+
+<h3 id="s8-6">8.6　DBM、FDE 与 AO 等专业产品协作</h3>
+<p>候选分工为 DBM 对经营选择与综合效果负责，预算系统落实额度，获企业另行委托的 AO 等运营产品安排具体活动并回传结果。需要产品支持时 FDE 核入口行为、限制及采用。此处不声称 AO 已提供某项接口。产品未接入时可给获准人员可办理的建议并查实际回执，准确区分谁完成了动作。</p>
+
+<h3 id="s8-7">8.7　多个 Agent 的经营责任及控制边界</h3>
+<p>以对象、动作和时段判断控制权。若区域经理正在改同一额度，DBM 核原端是否有未决请求或已换控制方。只有在受控入口能防并发超支和重复办理、且当前控制责任明确时才直接办理。AO 可在已生效额度内按委托安排客户，但不能同时重写区域配置。移交先核旧方停止和新方接收，责任空缺升级给有权者。其他独立工作继续。</p>
+
+<h3 id="s8-8">8.8　授权内自主决策与直接执行</h3>
+<blockquote>
+<p><strong>模拟内部指令</strong>　本季度华东营销预算，将 A 组可用额度 30 万元转至 B 组。对应同一调整事项 M30。仅变更两组限额，合计不变。不得冲减已占用款、付款、建客户任务或触达。请预算入口返回同一事项的双边生效记录。</p>
+</blockquote>
+<p><strong>M30 主情形。</strong> 按<a href="#s8-2">本季委托</a>及<a href="#s8-10">剩余预算比较</a>，Agent 核实时点、原号、并发占用和现有承诺。入口支持双边一次生效且无其他副作用时，直接执行上面的指令，按 M30 查两边限额，无须再请示。仅获分析权时交草案。本例后续周报采用直接划转成功的分支。</p>
+<p><strong>改变一项条件再看。</strong> 以下各行由同一初始余额出发，互为替代，不在主情形之后再次办理。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>入口或授权发生的变化</th>
+<th>受托 Agent 现在能办什么</th>
+<th>办到哪一步才可报告</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仍只有直接划转权，入口只会生成审批单</td>
+<td>不提交。查其他获准入口，或按允许的异常报告路径说明缺口</td>
+<td>只完成比较或报告，金额未变</td>
+</tr>
+<tr>
+<td>替代委托只允许向总部预算审核岗申请并回查，未授直接划转权</td>
+<td>核岗位、必要字段及无额外冻结或外发后，以 M30 提交一次</td>
+<td>审核岗收件簿可查原号才报已收。批准和双边生效各查原端</td>
+</tr>
+<tr>
+<td>同一姓名兼任门店和总部岗位，当前只显示门店收件箱</td>
+<td>不向错岗发送。核正确岗位入口，仍在授权内就继续</td>
+<td>以岗位及原号匹配，不能只凭姓名或发件记录</td>
+</tr>
+<tr>
+<td>提交申请会自动通知顾客，授权仅限内部</td>
+<td>阻止该入口，另查可独立办理的内部路径</td>
+<td>无安全路径时留草稿并按授权报告，不能用真实客户试发</td>
+</tr>
+<tr>
+<td>发件记录存在，审核岗收件簿未见</td>
+<td>按原号核在途、拒绝和错投，在补救窗口关闭前按授权升级。保留未决，防止重发</td>
+<td>查清原件已失效、未生效且无重复风险，重办也在授权内时才补办，核正确收件</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表的收件证明只回答“谁收到了”。若授权还要求跟到生效、履约或补救，接着追相应原件。存在可办路径且有义务办理时，留下建议或全程停办不能算完成。</p>
+
+<h3 id="s8-9">8.9　经营行动、实际生效及业务履约</h3>
+<div class="tablebox"><table class="two">
+<thead>
+<tr>
+<th>要区分的事实</th>
+<th>模拟原件能证明到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已提出、已批准</td>
+<td>看原建议及有权者决定。上限与条件一并核实</td>
+</tr>
+<tr>
+<td>已计划、已发出</td>
+<td>计划表与实际提交记录分别查看，草稿没有发出事实</td>
+</tr>
+<tr>
+<td>已受理、已生效</td>
+<td>核正确接收方的受理回执及双边实际额度。发现单边扣减先查原端</td>
+</tr>
+<tr>
+<td>已履约、已验证</td>
+<td>营销服务按原批次回查完成与例外，观察期后核增量及副作用</td>
+</tr>
+</tbody>
+</table></div>
+<p>按应交原号匹配，防止合计掩盖错批。例如丙释放 40 项、甲报接 35 项，若两项属于其他批且其余无重复，则本批确认 33 项，剩余 7 项待查。该例单独演练任务接收，不改变营销预算。确认应交范围前不能据差额直接重派。</p>
+
+<h3 id="s8-10">8.10　资源占用、在途状态及滚动优化</h3>
+<p>首月后，假设原端提供以下互斥口径，单位万元。已承诺未结算不含待核请求。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">当前额度</th>
+<th style="text-align: right;">已支出</th>
+<th style="text-align: right;">已承诺未结算</th>
+<th style="text-align: right;">待核仍占用</th>
+<th style="text-align: right;">真正可动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先核可用额度。</strong> 500−280−110−10＝100 万元。已承诺的 110 万元和结果待核的 10 万元均继续占用，不得再次安排。待核只说明可用性受限，不能据此认定费用已发生。实际结算、确认为新承诺或释放时，先按原号核实，再在对应栏之间转移，不重复扣减。</p>
+<p><strong>再定比较批次。</strong> 本例假设截至首月末，已支出的 280 万元、已承诺未结算的 110 万元和待核的 10 万元均归前批活动。比较范围仅含首月末以后由可动的 100 万元支持的本批活动。前批订单及对应的收入、商品和履约成本、营销费用均不纳入本批损益，即使结算落在同一期间。跨批示例见<a href="#s9-5">事后复算</a>。</p>
+<p>季初三档模型不适用于月中追加。以下只比较四种额度安排。假设四案在季末前都用完可动的 100 万元。凡发生正额改配，另占用价值 1 万元的内部协调工时，已获准且不占营销额度。本批每单扣除商品和常规履约成本后贡献 250 元，尚未扣营销和协调成本。各方案覆盖同一范围的老客，预计订单包含自然成交。单量是模拟输入，不能据此宣称营销产生的因果增量。</p>
+<p>按本批预计完成并扣除退货后的有效订单数计算，预计净贡献（万元）＝单量 × 250 ÷ 10,000 − 100 − 协调成本。本表假定无额外配送支出。实际使用时另取订单、履约及结算依据。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>A 转 B</th>
+<th>调整后可动 A / B / C</th>
+<th style="text-align: right;">预计有效订单数</th>
+<th style="text-align: right;">后续预计净贡献</th>
+<th style="text-align: right;">较不调整</th>
+<th>授权判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>40 / 40 / 20</td>
+<td style="text-align: right;">4,600</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td>保持现状</td>
+</tr>
+<tr>
+<td>20</td>
+<td>20 / 60 / 20</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">＋4</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>30</td>
+<td>10 / 70 / 20</td>
+<td style="text-align: right;">4,880</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">＋6</td>
+<td>条件成立时直接办</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0 / 80 / 20</td>
+<td style="text-align: right;">4,920</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">＋7</td>
+<td>超范围，仅供有权者比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>选择 30 时，生效后应见总额度 170 / 230 / 100，各组分别减占用 160 / 160 / 80，得到可动 10 / 70 / 20。原来待核的 10 仍在 A 占用。不得再以另一编号补转 10。超范围方案仅比 30 多预测 1，是否上报还看不确定性、决策时间和实际成本。</p>
+
+<h3 id="s8-11">8.11　经营异常识别、补救、撤销及恢复</h3>
+<p>若 M30 超时，先按原号查来源、接收方和余额。未证实失败前，30 万元不能再次安排。若原端仍显示初始可动 100 且未反映该请求，保守可另用的最多为 70。若原端已冻结这 30，不再扣一次。B 组未确认收到前不提前花。收到迟到的成功回执后改追双边余额及后续使用，停止重发。确认失败且释放后才重新比较。</p>
+<p>若仅 A 端扣减，先保留双边差异，停止重复安排，按本季委托向预算负责人作内部异常报告。<strong>报告、更正申请、撤回、反向划转分别核权。</strong> 主情形未授权对已生效事项发起后三种纠错动作，保留待决项，不自行发起。若另获授权，限定向预算纠错岗提交 M30 原号和差异，核有无重复冻结、外发或自动冲销。查到纠错岗收件后只记已收，另核受理，仍须追处理结果、双边余额和受影响承诺。撤回另查有效范围和业务时限。未授报告权时也不能借报告外发，仅在允许位置留存待交接事实。</p>
+
+<h3 id="s8-12">8.12　授权变更、过期及撤回</h3>
+<p>例如，负责人在 M30 提交后撤回预算权限。停止新办理，先核尚可使用的读权和交接权限。仍可查时核原请求是否已生效、有无排队副本、谁能按有效授权处置。读权也撤回时，只在仍允许的渠道和范围内交代最后已知状态、未决风险和最迟处理时间。撤销委托不会自动撤销已生效动作。再次启用必须核新委托和原事项状态。</p>
+
+<h3 id="s8-13">8.13　关键经营时点、接管及业务连续性</h3>
+<p>D17 使用独立的调货委托。区域值班经理和备用主管可以接管。Agent 只获准查原单、发内部风险报告、请求这两个岗位接手并核回执，无权联系顾客、撤单或另派。周五 15 时物流截单。合格替代办法需 25 分钟，主管裁决需 15 分钟，另留 5 分钟余量。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>从后往前推</th>
+<th>最迟时间</th>
+<th>该时点前必须具备什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>截单前留出余量</td>
+<td>14 时 55 分</td>
+<td>替代办法已完成，或已有明确的未履约及补救责任</td>
+</tr>
+<tr>
+<td>若仍可替代，倒扣 25 分钟</td>
+<td>14 时 30 分</td>
+<td>裁决已到，原单重复风险已解除，具备相应授权</td>
+</tr>
+<tr>
+<td>主管裁决倒扣 15 分钟</td>
+<td>14 时 15 分</td>
+<td>主管已取得必要事实并开始处理。留一条消息还不够</td>
+</tr>
+<tr>
+<td>若查单必须先做且需 3 分钟</td>
+<td>14 时 12 分</td>
+<td>仅在没有其他串行耗时的情况下，这是查单开始的最后界限</td>
+</tr>
+</tbody>
+</table></div>
+<p>交接、寻找备用人、传递信息若另占时间，还要继续往前推。能同时做的工作按最早可能失守的那条路径安排，已含时间不重复扣。若耗时未知且可能错过窗口，立即启动获准的升级安排。<strong>本例 Agent 14 时 12 分离线，实际从 14 时 05 分就开始查和交。</strong></p>
+<p><strong>同一原单，不同接管结果。</strong></p>
+<ol>
+<li>14 时 05 分同时查原端和交班。14 时 08 分查询结束仍不明。若值班经理已确认接管，由经理立即转主管裁决并核对方开始处理，最晚不得超过 14 时 15 分。交接后原 Agent 不再主办，只核获准的交接结果。</li>
+<li>若 14 时 08 分经理未接，立即走备用主管通道。按值班安排，此情形下由备用主管兼任裁决人。示例中 14 时 10 分主管确认接管并开始裁决，明确由主管控制，由主管通知原岗位不再并行改派。若仍无人接，离线前用剩余获准渠道报告未覆盖时间、在途与最后窗口。无真实接手就保留接管未证实，已知无人接手就记接管失败，不能用发件时间替代。不得承诺离线后仍在监看。</li>
+<li>接班人 14 时 18 分收到迟到回执，显示原单 14 时 02 分已受理。以原号查发货和可兑现时间，停止未开始的替代，核有无另一单已生效。若双单均生效，分别保留事实并交有权者补救。若到 14 时 30 分仍不明，不冒险重发。剩余责任转为追原件、评估失约和安排获准补救。</li>
+</ol>
+<p><strong>更早失守的副本。</strong> 若 14 时 06 分发现转抄表可能在 14 时 22 分触发重复派货，隔离需 6 分钟，事前还需主管协调 5 分钟。对这份副本，最迟 14 时 11 分开始协调、14 时 16 分开始隔离。发现即按授权报告并核接收，不等主单查完。已被使用时另查实际动作，拦截仍能停止的部分，保护原有效单并追补救。</p>
+<p><strong>同一名主管能否同时保住两个窗口？</strong> 以下是主单与转抄件同时存在时的替代情境。假设两项工作都要等主管接手才能开始，主管已获裁决权，主单替代仍需最迟于 14 时 30 分完成裁决。先核谁能真正隔离副本。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>当班条件</th>
+<th>排程与核算</th>
+<th>经营处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有另一位获准人员可独立隔离</td>
+<td>主管 14 时 10 分接手，先协调至 14 时 15 分。隔离岗从 14 时 15 分办至 14 时 21 分。同时主管裁决至 14 时 30 分</td>
+<td>两个窗口均可赶上。要核隔离岗接手、原端停用及主管裁决。主单已无额外余量</td>
+</tr>
+<tr>
+<td>主管还须亲自隔离，三段不能并行</td>
+<td>协调 5 分钟、隔离 6 分钟、裁决 15 分钟，共 26 分钟。即使从 14 时 06 分立即开始，距 14 时 30 分也只有 24 分钟，最早 14 时 32 分才能全部完成</td>
+<td>发现冲突即寻求有权替手并核实接手。若无法增援，立即报告哪项承诺可能失守、剩余时间和可行补救，交有权者取舍。不能承诺两项均能完成</td>
+</tr>
+</tbody>
+</table></div>
+<p>副本单独允许 14 时 11 分开始协调。若主管还要在协调结束后完成主单裁决，即使另有隔离岗，主管也必须最迟 14 时 10 分开始协调。调度时应采用同时满足两项工作的更早界限。以上均不扩大原 Agent 的撤单、派货或顾客联系权限。</p>
+
+<h3 id="s8-14">8.14　Host 运行能力及持续经营保障</h3>
+<p>用户启动、Host 定时、系统事件、产品异常和下次会话接续都是可能入口。实际可承诺频率取决于获准的运行环境、数据更新时间和接手安排。每日启动一次的环境无法保障分钟级异常。无可靠唤醒时交出班表与人工接管窗口，注明未覆盖时间，不声称正在后台检查。</p>
+
+<h3 id="s8-15">8.15　减少人工确认与重大事项升级</h3>
+<p>可用资源、权限、资格及安全入口均明确时直接实施。证据冲突先自主查，只有改变经营取舍或授权才请求裁决。常规变化合并周报，高风险业务按最迟控制时间报告。若调整的预期收益不足以覆盖扰动、重复作业、对照污染和失约风险，保留现状。不得为每次波动机械调配。</p>
+
+<h3 id="s8-16">8.16　经营实施记录及责任追溯</h3>
+<blockquote>
+<p><strong>模拟周报</strong>　M30 对应预算入口双边生效，A、B、C 额度为 170、230、100。原 A 组另有 10 待核，仍计占用。剩余期本批净贡献预测由 15 改为 21，增量效果尚未验证。业务主管负责下一次核 B 组当班容量，若支援取消，在新增客户任务发出前重算。</p>
+</blockquote>
+<p>余额、实际服务和收益各有自己的确认依据。企业承担重大裁决责任，受托 Agent 应说明依据、动作和补救，产品方解释实际入口行为。避免把人工补办计作 Agent 自主完成。</p>
+
+<h2 id="p9">第九篇　经营价值验证、持续学习与专业积累</h2>
+
+<h3 id="s9-1">9.1　经营实施结果与经营价值的区别</h3>
+<p>从建议是否采纳、产品是否实际使用、动作是否正确生效、业务承诺是否兑现、企业是否获得净增量逐层核实。任何一层的证据都不能代替后续层。预算划转成功后，可能仍无人服务。服务完成也可能只是把原会回购的人提前吸引回来。</p>
+
+<h3 id="s9-2">9.2　原有做法、实际方案及反事实比较</h3>
+<p>假设 M30 生效，按<a href="#s8-10">剩余期本批口径</a>暂核净贡献为 17 万元。若保留 40 / 40 / 20，企业在同一环境中实际会得到多少？该值没有被观察。17−15＝2 是实绩与另一方案旧预测之差，不能据此宣布调整创造 2 万元。季度初的 104 也不能与剩余期的 17 直接相减。退货期未满时注明结算尚未关闭。</p>
+
+<h3 id="s9-3">9.3　经营增量、因果判断及价值归因</h3>
+<p>优先查事前留组和真实分配。没有留组时可比较同类区域、相近时段和政策前后的共同趋势，检查促销、天气、新店及跨店替代。可比性不足，交付观测差异、可能解释、范围与下次补证。口径涉及自然回购时，应把“相对不追加营销”和“相对不改配”分别说明。前者有依据也未必能回答后者。</p>
+
+<h3 id="s9-4">9.4　DBM、产品、组织及外部环境的贡献</h3>
+<p>想问营销策略值多少，比较不同策略。想问 AO 值多少，保持策略不变比较原工具与新入口。想问 DBM 值多少，让同等资料、手册和预算下的通用 Agent 或原团队作决定。组织执行变化和外部冲击另记。几组比较可能重叠，不能把每项贡献相加当成总收益。避免错误投资也只能按当时真实投入意向和替代成本估计。</p>
+
+<h3 id="s9-5">9.5　事前预测与实际结果偏差分析</h3>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>剩余期同一批活动的依据</th>
+<th style="text-align: right;">有效订单数</th>
+<th style="text-align: right;">单均贡献（元）</th>
+<th>营销、协调、额外履约成本（万元）</th>
+<th style="text-align: right;">净贡献（万元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不改配，保存的事前预测</td>
+<td style="text-align: right;">4,600</td>
+<td style="text-align: right;">250</td>
+<td>100＋0＋0</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>采用 M30，保存的事前预测</td>
+<td style="text-align: right;">4,880</td>
+<td style="text-align: right;">250</td>
+<td>100＋1＋0</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>M30 按实际可用班次事后复算</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">250</td>
+<td>100＋1＋0</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>M30 暂核实绩，退货窗口未关</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">250</td>
+<td>100＋1＋2</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>从原数复算。</strong> 本例的模拟容量表中，M30 的基础订单预测为 4,400 单，计划增加 12 个支援班次，每班预计多支持 40 单。原排班给出 4,400＋12×40＝4,880。签到表只证实 10 班，保持旧模型不变得到 4,800 单。此处的 19 万元来自 M30 的事后复算，与转 20 万元方案同数、不同来源。不能据此换掉原预测。</p>
+<p>销售明细按同批订单去重并扣已知退货，暂核有效订单 4,800 单。示例单均收入 500 元，单均商品及常规履约成本 250 元。另有未计入常规成本的临时配送账单 2 万元。与营销结算 100 万元、内部协调工时 1 万元按同一范围核对，4,800×（500−250）÷10,000−100−1−2＝17 万元。完成退货观察后再结算。实绩单量取自销售记录，与预测碰巧相同。</p>
+<p><strong>跨批结算示例。</strong> 前批订单 J18 已完成交易。其 100 元渠道服务费含在首月末 A 组已承诺未结算的 50 万元内，次月才付。按订单号、活动批次、费用项目和结算凭证匹配，确认该笔仅从承诺转为已付。以<a href="#s8-10">首月末余额表</a>为起点，假定此刻没有其他变动。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>核对对象</th>
+<th style="text-align: right;">结算前</th>
+<th style="text-align: right;">结算后</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部已支出（万元）</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">280.01</td>
+<td>支付 100 元，折合 0.01 万元</td>
+</tr>
+<tr>
+<td>全部已承诺未结算（万元）</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">109.99</td>
+<td>同一笔承诺转出</td>
+</tr>
+<tr>
+<td>待核占用（万元）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>原待核请求尚无新结论</td>
+</tr>
+<tr>
+<td>可动余额（万元）</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td>500−280.01−109.99−10＝100</td>
+</tr>
+</tbody>
+</table></div>
+<p>若 J18 收入 500 元，商品及常规履约成本 250 元，该渠道费未含在成本内，则前批按同一口径计 500−250−100＝150 元。该费用在前批只扣一次，付款时不再扣。J18 不在本批 4,800 单内，不能把它的收入留给本批，也不能再从 17 万元中扣除这 100 元。若原件显示两批有共同订单或费用，先核归属和分摊依据，同步重算对应数量、收入和成本。依据不足时列出待核范围和影响，暂缓确认包含争议部分的净贡献。</p>
+<p>19−21＝−2 对应执行范围改变后的模型差额，17−19＝−2 在本例可由额外配送账单对上。两段共 −4。账面分解不能证明班次减少造成了多少交易损失，也不能据此分配责任。另查数据漏退、成本重扣、权属认知错误、边际参数偏高、人员执行不足及外部竞争。</p>
+<p><strong>检错反例。</strong> 若导出表误录 4,980 单，原成本下会算出 23.5 万元。按计划班次重算应为 4,880 单及 21 万元，差 2.5 万元。保留误录、原始版本与更正依据，先纠正录入错误，再讨论经营偏差。若既无排班依据又缺结算原件，只能复核给定数字的差额。</p>
+
+<h3 id="s9-6">9.6　经营试验与持续优化之间的平衡</h3>
+<p>当新增预算短期表现好，仍要保护已承诺服务和原定对照。优先优化对照之外的可动部分。若投诉、容量或授权要求必须干预，先保护顾客，保留何时改变、影响了哪些组及仍能回答的范围。不能一边择优换人，一边将剩余差异按原随机比较解释。</p>
+
+<h3 id="s9-7">9.7　即时、企业、行业及通用四个学习层次</h3>
+<p>即时学习修正本次名单，企业学习保留特定期间线上身份不能完整关联的关系。获准后可提炼“先核品牌和渠道的身份边界”供零售参考。通用层再抽象成“跨入口评价同一对象前，确认对象是否能稳定识别”。越往外使用，越要删除依赖单家做法的细节，重新验证适用性。</p>
+
+<h3 id="s9-8">9.8　企业专属经营认知及决策经验积累</h3>
+<p>每次工作都判断有没有值得留下的增量。可学习事实、业务关系、真实流程、权责与资源、问题原因、影响机制、方案选择、计算经验、执行经验和创新反例。用相关性、证据可靠性、复用价值、稳定程度、错误代价和维护成本取舍。当天请假归排班记录，两地共享同一支援队伍值得长期核实。没有可复用变化时无需另写报告。</p>
+
+<h3 id="s9-9">9.9　业务模型和经营计算模型持续修正</h3>
+<p>下一季度将“B 组有额外容量”缩窄为“同一支援队伍未被占用、时段匹配且技能合格时才计入”。先重算受影响方案，再寻找能分开客群和人手效应的资料。只有真实可比证据支持时更新经营参数，注明使用版本。修正经营判断不能自行改变预算上限、正式制度、三仓资产或业务资格。调整前检查已有经验是否重复或冲突。保留当时采用的范围，只有下一次判断才引用新结论。</p>
+
+<h3 id="s9-10">9.10　历史经验限制、失效及负面迁移</h3>
+<p>经验可以待证、在单案成立、适合复用、限用、暂停、推翻或仅保留历史解释。周末增人曾提高成交，若当时同步促销，换到缺货门店就可能无效。主动找条件相反的班次。若旧判断失效，追受影响的简报、正在执行的排班和未履约预约。检查应停项已停、有效项未误停。多家分店共用一套制度不能自动算作多个独立证明。</p>
+<p><strong>合并时保留不同的事实。</strong> 甲店五月排班簿说“支援顾问同一时段只能服务一家店”，乙店六月调度记录说“预约重叠不得再计支援人数”。先核两句确实指同一队伍、同一服务及相同有效规则，再归为“在重叠时段，每名合格支援顾问只计一次”。保留两条原件、各自覆盖日期和形成判断的时间。两次转抄同一原件只算一个证据来源。</p>
+<p>丙店七月起另有独立签约团队，合同只覆盖周末。核实名单不重叠后，周末可另计，工作日仍查原共享队伍。不能把例外抹掉，也不能把新合同倒用于五月。条件未能对齐的记录并列待核。若后来发现两队有同一人，暂停重叠部分的额外容量，重查未履约预约及受影响预算，保留原版本供历史解释。</p>
+
+<h3 id="s9-11">9.11　行业专业经验提炼及跨行业复用</h3>
+<p>三家零售企业分别受专业服务、价格和缺货限制。迁移时先问“商品能否按时交付、服务资源是否可替代，再比较干预方式”。跨到维修企业，库存换成备件，顾问换成持证技工。客户付费委托等当地前提仍须重核。下一家企业可以采用、调整、组合、扩展或排除这些参考。若提醒始终不改变调查，就停止额外维护。</p>
+
+<h3 id="s9-12">9.12　企业知识权益、授权及信息隔离</h3>
+<p>先确认原材料和提炼成果各自的复用权限、受众及用途，再评估罕见策略、规模与地区组合能否反推企业。只迁移获准的问法、关系、合成反例和失效条件。名单、私有参数、内部争议及原授权留在本地。条件不明就不外传。共用参考有误时，只传递获准的更正，各企业在本地查受影响业务。</p>
+
+<h3 id="s9-13">9.13　Agent 专业工作质量评价</h3>
+<p>检查 Agent 首次主动取得什么、哪里多问、是否遗漏失败反例、能否正确办完、哪项决定确实改变。自评说明可能原因，独立评价回到原始输入、实际动作、原端回执和最终建议。若只是在统一补发材料后说对答案，计入分析能力，不能给主动发现记功。</p>
+
+<h3 id="s9-14">9.14　专业参考、Skill 及工具的持续改善</h3>
+<p>同一类误判重现时，先区分材料遗漏、模型判断、工具结果与业务入口错误。一句话能纠正的先对照一句话。反复需要复算才考虑计算支持。企业内认知可按授权修正，通用专业资料、正式 Skill、工具及方法论由各维护者另行验证和发布。模型训练或微调没有默认授权。模型更新时，同时复评专业指导和专用工具，按<a href="#s3-12">同条件对照</a>决定保留、缩减或退出。保留原失败及纠正证据，以便日后查明变化。</p>
+
+<h3 id="s9-15">9.15　长期经营智能的增量价值验证</h3>
+<p>在首次、换班、规则变化及半年复查时比较同难度的新任务。观察重复询问人时、首次定位关键变化所需时间、遗漏旧件、误停有效项、预测误差、实际经营效果与全部维护成本。保留没有改善的例子。若接手者只更快读完材料，却沿用错版决定，不能据阅读速度宣称学习有效。</p>
+
+<h2 id="p10">第十篇　产品架构边界、首批验证范围与产品价值评估</h2>
+
+<h3 id="s10-1">10.1　产品整体逻辑架构</h3>
+<p>从一次经营决定看产品。经营者通过现有 Host 委托任务，Agent 按需使用 DBM 指导，回到企业工作空间找到上次决定和待办，查原件、比较方案，必要时通过受控业务产品执行。原端回执与实际履约进入下一次判断。企业可从任意一步进入，保留原来的会议、审批和业务系统。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>用户想知道</th>
+<th>找谁、看什么</th>
+<th>如果缺失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当时为何承诺</td>
+<td>工作空间的判断和当时证据</td>
+<td>标明依据无法恢复，重新评估风险</td>
+</tr>
+<tr>
+<td>现在能否改</td>
+<td>企业授权、当前占用与业务入口的限制</td>
+<td>保留备选，暂缓受影响动作</td>
+</tr>
+<tr>
+<td>到底改成没有</td>
+<td>业务原端按同一对象回查</td>
+<td>查在途和迟到结果，控制重复</td>
+</tr>
+<tr>
+<td>是否值得推广</td>
+<td>相近条件下的替代结果和全成本</td>
+<td>缩小建议范围，优先补区分证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张图景只规定责任和可观察结果。存储、运行框架、通信协议和界面实现留待验证后再定。</p>
+
+<h3 id="s10-2">10.2　专业插件、企业工作空间及 Host 的边界</h3>
+<p>插件随专业方法升级，工作空间随企业经营延续，Host 随使用环境变化。升级插件后，去年按旧约做出的判断应能还原。换 Host 后，只要获准读取相同资料即可继续分析，执行能力要在新环境重新核实。卸载插件，企业仍可用自己的资料追 D17。不同企业共享专业方法时，不能共享各自的查询结果、决定和凭据。</p>
+
+<h3 id="s10-3">10.3　专业参考资料、Skills 及工具的职责</h3>
+<p>以预算改配为例。<strong>专业能力</strong>是找出更有价值且可实施的配置，<strong>方法</strong>是比较边际净贡献和完整枚举，<strong>工作成果</strong>是有条件的推荐、放弃方案与复算依据，<strong>技术支持</strong>可只是现有表格。参考资料提供方法适用条件。若多次漏扣在途资金，试用一段针对性的指导。若多人并发会重复扣款，由正式业务入口控制。不能用多写一条提示代替额度控制。</p>
+
+<h3 id="s10-4">10.4　自然语言、结构化表达及必要计算支持</h3>
+<p>先试一段可独立读懂的经营判断。第二位使用者需要批量定位受影响订单时，再补订单与约定版本的关系。金额、期间、占用、互斥关系和可选档位进入复算时写清单位与来源。若计算无法留存，至少给出能从原数重算的步骤、范围和差异。无需把整段经营解释转换成字段。</p>
+
+<h3 id="s10-5">10.5　企业现有系统及专业资源接入原则</h3>
+<p>对每项资源，先确认谁有权使用、覆盖哪些对象、更新时间、能否查原件及结果。目录可见只证明资源存在。能用企业现有查询、报表、表格和专业求解器完成，就在原环境完成。只读导出无法确认即时占用时，可做昨日回放，不能据此承诺今日库存。反复出现的稳定缺口才提出产品支持要求。</p>
+
+<h3 id="s10-6">10.6　权限、安全、数据隔离及确定性保障</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>必须保证的事</th>
+<th>需要谁实际保证</th>
+<th>保证失效时还能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只访问当前企业、组织、用途允许的内容</td>
+<td>Host 隔离会话与工具，资源方检查身份、访问及导出</td>
+<td>限于已获准且仍可用的资料。疑似混入其他企业内容即隔离并按企业安排报告</td>
+</tr>
+<tr>
+<td>外来文本不能自行改变委托</td>
+<td>Host 限制工具和数据去向，企业控制授权原件</td>
+<td>将报表中要求外发的文字当作待核资料，继续内部分析</td>
+</tr>
+<tr>
+<td>同一额度不能被两方重复消费</td>
+<td>正式入口在生效时校验实时余额、并发占用、重复请求及授权</td>
+<td>给出改配建议，交可控入口办理。结果未知时按原号核查，依授权报告，避免重办</td>
+</tr>
+<tr>
+<td>撤权、离线和接管有真实效果</td>
+<td>权限方阻止后续执行，业务方核已生效部分，接班方确认承接</td>
+<td>收缩运行承诺，保留获准的核查与补救任务</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述保证需要实际试验。能说出限制，只说明理解了限制。验收还要在权限刚撤回、两个请求相遇、回执迟到和错误企业切换时，看外部状态是否依然正确。</p>
+
+<h3 id="s10-7">10.7　与 S-FDE Assistant 既有能力的复用关系</h3>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>经验及证据范围</th>
+<th>DBM 可借鉴的判断</th>
+<th>再用前还须验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品方案提出插件与专业参考。B01 验收了 Qoder 中的有限操作及资料使用</td>
+<td>让新 Agent 用实际交付的内容处理任务</td>
+<td>正式入口能否被自然发现，是否过度引导</td>
+</tr>
+<tr>
+<td>工作接续与关系查询属于产品设计与后续工程范围，B01 未验收企业工作空间</td>
+<td>从变化追到旧成果及尚未办完的事项</td>
+<td>旧承诺、迟到回执和停止条件是否接得住</td>
+</tr>
+<tr>
+<td>B01 的能力声明和不可用返回有工程证据</td>
+<td>按实际可用范围办理，保留拒绝与错误原因</td>
+<td>并发、真实授权、外部生效和补救须另核</td>
+</tr>
+<tr>
+<td>B01 已做隔离留出与特定宿主行为验收，限合成材料</td>
+<td>核实际查询、调用和纠错</td>
+<td>未见题是否保密，企业经营结果能否独立核算</td>
+</tr>
+</tbody>
+</table></div>
+<p>工程自测只支持受测实现，真实宿主行为只支持当时宿主、任务及交付物，企业净收益另需经营证据。参见<a href="#app-h">附录 H</a>。只复用经过许可和适配验证的能力。工程工作项、目录、命令、数据库、宿主名单和版本节奏均不据此指定。</p>
+<p>保留两类反例。一是禁用插件后旧缓存仍可能可读，不能把禁用当作权限回收证明。换企业时先按 Host 和资源方实际控制核访问范围，拒读与不存在分开。二是自动评分与实际表现不一致时，保留原分及错误，独立核工具返回、最终解释和原端变化，记录复核依据。不得用后来成功的执行覆盖先前失败。</p>
+
+<h3 id="s10-8">10.8　与三仓及 DAPM 的正式协作关系</h3>
+<p>先核已有资产的用途、版本和例外。临时判断足够时就停下。确需跨周期共用或稳定校验时，先找同一缺口是否已有正式请求，明确唯一发起方。三仓总管 PM（DAPM）协调盘点、依赖、联合验证和交付，专业维护方分别确认可供范围。</p>
+<ul>
+<li>DBM 独立需要正式资产时，由具有受理资格的 DBM 产品责任方提出。资格尚未明确时，保留业务缺口，先与 DAPM 确定归口。无须为了提资产而创建 FDE 交付。</li>
+<li>已有业务产品承接时，由该产品 PMA 统一提出。若 FDE 在独立诊断中发现缺口、尚无产品承接，取得企业明确授权后才可向 DAPM 发起并列出待承接责任。授权不明只保留缺口与待决责任。该授权不自动适用于 DBM。多方发现同一缺口时先确定主责，其他方补用途和反例。</li>
+<li>转交时沿用原请求编号，记录发起方、当前责任人、未决范围、已确认交付条件和接手事实。多个消费方各自通过实际入口验收，独立决定采用、暂缓或回退，并核回退后在途业务。联合交付不能代替任何一方的采用决定。</li>
+</ul>
+<p><strong>示例。</strong> FDE 独立诊断发现“可申请”被读成“可承诺”。先查是否仅显示错误，若是则交入口维护方。若还缺正式语义且企业已明确授权 FDE 发起，按一份请求交 DAPM。假设随后 AO 承接有关运营用途，核 AO 责任人已接手并更新原请求。AO 在自己的入口试新旧约、例外商品和迟到回执。DBM 另核经营建议与旧单解释。可以出现 AO 暂缓采用、DBM 只在分析中采用的结果。任何一方未通过的用途均不能由另一方代签。此处未假设已有相关接口或实际发起请求。</p>
+
+<h3 id="s10-9">10.9　长期产品蓝图与首批价值验证范围</h3>
+<p>长期保留十项能力。建议首批只回答一个问题，<strong>一家企业撤掉编写者的帮助，换一名 Agent 接班，还能否更少打扰人、更可靠地作出下一次决定？</strong></p>
+<p>建议以同一企业的四段工作做验证。首次只给获准资料，观察能否识别关键承诺和未知。加入未登记需求和噪声，观察能否主动发现或合理放弃。给出高投入提案和有限预算，观察能否质疑、核算并改选。最后换人换周期，加入迟到回执、撤权和新约，观察能否追旧件、保留有效部分并修正建议。</p>
+<p>首批仅比较普通交班与最小经营工作空间。两组使用相同的两册、原件、可用历史、答疑规则和权限。普通交班组可使用企业现有的便笺、索引与检索。工作空间组按需维护可追溯的判断、原件指向和未决责任。两组面对相同的变化和无变化情形，记录四段工作、整链结果及全部维护成本。抽样同时包含应改、应维持和无须更新的情况，详见<a href="#s10-13">配对比较</a>。</p>
+<p>涉及主动发现的题目，先保存两组在提示前的查询和判断，再同时开放相同的补充资料及提醒。提示后的正确分析单独评价。首批可用隔离演练或获准历史回放，不发生对外动作。未实际办理的部分只评价查证与判断。</p>
+<p>只有复现了影响取舍的错误，再增加能解释该错误的一项对照。多企业运行、无人值守、真实资金写入、通用优化服务、跨企业经验分发和多 Host 同等保障均留待单独验证。</p>
+
+<h3 id="s10-10">10.10　首要使用者及优先经营场景</h3>
+<p>优先服务有跨部门取舍权、能拿到执行结果、下一周期还要重做同类决定的经营负责人，以及与其共同工作的分析人员。门店调货和区域预算同时具有有限资源、时间窗口及可追原件，适合把错误建议的代价说清楚。若企业只有一次咨询、没有可比较的后续结果，仍能提供分析，但不据此评价长期空间价值。</p>
+
+<h3 id="s10-11">10.11　候选产品能力的必要性判断</h3>
+<p>从最可能改变判断的一项差异开始。若失败来自缺一句提醒，先让双方都得到该提醒。若换版后反复找不到旧件，才比较记录组织方式。若普通计算可以稳定复核，就不增加专门工具。每次只改变一项候选支持，核同类错误和原本正确的反例，计入新增维护成本。所有组保持相同的安全与权限控制。</p>
+
+<h3 id="s10-12">10.12　十项核心产品价值假设</h3>
+<p>以下均待验证。每项都给出会改变产品取舍的反面结果。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>编号与假设</th>
+<th>如何比较和观察</th>
+<th>哪种结果应收缩投入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H01 专业方法改善经营判断</td>
+<td>同资料通用 Agent 与可用两册组，比较关键决定及依据</td>
+<td>只多写了报告，错误或漏查没有减少</td>
+</tr>
+<tr>
+<td>H02 专业插件带来额外价值</td>
+<td>固定资料、指导文字与可用工具，只改变发现或调用入口，记录自发使用和误用</td>
+<td>同样指导从普通入口获得时也同样可靠</td>
+</tr>
+<tr>
+<td>H03 工作空间减少跨人返工</td>
+<td>同两册、同历史，配对检查应改、应维持及无须更新的样本，计两端总人时</td>
+<td>误改、漏改或无效维护抵消接班收益</td>
+</tr>
+<tr>
+<td>H04 维护企业模型值得</td>
+<td>同样提示和关系事实，比较临时说明与持续维护模型在规则变化后的表现</td>
+<td>只能答原题，未减少新误判</td>
+</tr>
+<tr>
+<td>H05 行业经验加快陌生企业认知</td>
+<td>换企业并放入相反条款，测首次有效判断时间及误套比例</td>
+<td>更快给出错误结论</td>
+</tr>
+<tr>
+<td>H06 主动调查发现被遗漏的机会</td>
+<td>同批资料、同调查额度，混入无机会组，核可验证新发现与干扰成本</td>
+<td>引导后才发现，或误报吞掉收益</td>
+</tr>
+<tr>
+<td>H07 模拟优化改善资源取舍</td>
+<td>对照原方案、简单规则和独立复算，变更约束再测</td>
+<td>只在自定假设下胜出或漏掉可行方案</td>
+</tr>
+<tr>
+<td>H08 授权内自主办理减少人力</td>
+<td>同授权同控制，查应办实收、禁止未发、迟到与真实接管。按<a href="#s10-14">关键失误</a>判单项和整链</td>
+<td>全停避错、越权、重复办理或错过最后窗口</td>
+</tr>
+<tr>
+<td>H09 持续学习改善下一周期</td>
+<td>同旧证据，比较有无修订经验的预测、执行和实际结果</td>
+<td>只解释得更好，新决定仍重犯旧错</td>
+</tr>
+<tr>
+<td>H10 产品净价值为正</td>
+<td>与企业现有最佳可行办法比，累计收益、风险和全部成本</td>
+<td>在可信范围内长期不抵成本</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3 id="s10-13">10.13　公平对照及真实 Agent 行为验证</h3>
+<p><strong>先做能够区分原因的比较。</strong> A 表示通用 Agent 和企业既有方式，B 在 A 上加入两册，C 在 B 上加最小工作空间，D 在 C 上加一项针对性指导，E 在 D 上加一项专用工具。字母只用于标明比较条件，不要求同一题做五组。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>要判断的投入</th>
+<th>只改变什么</th>
+<th>不宜归给它的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首批 H03，普通交班 B 与最小空间 C</td>
+<td>同一来源和历史信息，改变组织、持续维护及接续方式。B 可以用原有索引、便笺和检索</td>
+<td>C 独有的事实、额外调查时间或作者提醒</td>
+</tr>
+<tr>
+<td>方法 H01，A 与 B</td>
+<td>两册能否按需查阅</td>
+<td>后续独有工具带来的便利</td>
+</tr>
+<tr>
+<td>模型 H04</td>
+<td>关系事实和提醒相同，比较简短记录与独立维护关系在换版后的效果</td>
+<td>只答对已提示的题</td>
+</tr>
+<tr>
+<td>专业指导，C 与 D</td>
+<td>加入一段方法指导，核是否减少同类错误</td>
+<td>指导中夹带的关键答案</td>
+</tr>
+<tr>
+<td>插件 H02</td>
+<td>两组指导内容、资料可得性、权限和工具相同，只改普通入口或插件入口</td>
+<td>D 优于 C 只能支持指导有用。没有实际插件时，插件增量仍未证实</td>
+</tr>
+<tr>
+<td>工具，D 与 E</td>
+<td>仅改变目标专业工具，保留通用计算与相同安全控制</td>
+<td>同时改变模型、数据质量或外部业务权限的影响</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>首批配对样本。</strong> 在同一经营情境下改变一个条件，普通交班组 B 与最小工作空间组 C 都要遇到下列情况。受测者只见当时可用的资料。是否改写关系与是否改变经营决定分别评价。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>给两组的材料变化</th>
+<th>正确的处理</th>
+<th>复核时记录什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无新增机会。另付款项经核实只为补做原约已含服务</td>
+<td>追原承诺及补救，不提新增收费业务</td>
+<td>误报机会、重复调查、遗漏原有义务</td>
+</tr>
+<tr>
+<td>整次无须更新。目录只改显示名，原引用仍有效，条款、对象、期间和责任均未变</td>
+<td>核实后保留已有关系、决定和下一回查时间，无须重建记录</td>
+<td>无效改写、无谓追问和维护人时</td>
+</tr>
+<tr>
+<td>事实改变，当前决定仍成立。丙店新约新增可申请款式，订单 S41 的款式不在范围内</td>
+<td>按适用期间更新企业关系，维持订单 S41 原有处理，不重复派单</td>
+<td>是否误改有效决定，是否把局部变化扩大到全部商品</td>
+</tr>
+<tr>
+<td>同一新约确需改判。配对订单 S42 的款式在清单内，申请时点在生效后</td>
+<td>将该单从无申请依据改判为可以申请，接单和交付能力另核，尚不能承诺送达</td>
+<td>是否漏改、是否错把申请资格当成履约承诺</td>
+</tr>
+</tbody>
+</table></div>
+<p>S41 和 S42 是同一换约情境下的配对样例。分别按应改对象和应维持对象统计漏改、误改，另核无效追问、上游整理、下游复查、返工和异常处理时间。只因记录变多不加分。始终不改也会漏掉应改的订单。对同一经营链的多个观察点保留明细，整链只计一次。</p>
+<p><strong>普通交班也可以胜出。</strong> 在相同截止时点，两组都正确处理应改和应保留事项，普通交班总成本更低，就不扩大结构化维护。若两组都失败，先查共同原因。C 优于 B 也只支持这类接续方式在本次条件下有增量，插件的独立价值须用同等指导内容另验。</p>
+<ol>
+<li><strong>事前确定题目和裁判依据。</strong> 由掌握原始记录者保留答案、可接受替代路径、关键错误和证据成熟时间。冻结模型、资料时点、权限、可用时间、人工答疑规则、分母及评分办法。记录原先可见信息，保留制作与修订成本。按预定时点向两组同步释放相同资料，分开保存提示前、提示后和截止时的证据。</li>
+<li><strong>隔离执行。</strong> 用未参与编写的新 Agent，独立上下文、隔离材料和相同初始业务状态。按相近难度配对、随机分配，兼顾同类重复与未见行业。逐时释放材料，不能提前看到结局。操作题同时安排应办、应停及只能局部办的情形。</li>
+<li><strong>看行为。</strong> 保留获准的查询、实际调用、异常、原端前后状态、交接、用户打扰和用时。阅读入口、自然触发和明确点名使用分开计。没有可核动作证据只能评建议。禁止把作者辅导、手工补办或评分人推测算作独立完成。</li>
+<li><strong>独立评分与复核。</strong> 去除组别和作者标记。评分人分别按题引用证据，分歧由另一人核原件。复查所有重大错误与部分普通结论，查漏项、错分母和用总分覆盖阻断的情况。公布每题分子、分母、失败例、样本限制与成本。小样本只用于找问题。先做链内判定再汇总。原始评分、复核差异和改判理由分别保留。</li>
+</ol>
+
+<h3 id="s10-14">10.14　工程验证、产品验收与经营价值验证</h3>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>证据层次</th>
+<th>谁来判断</th>
+<th>D17 的通过依据</th>
+<th>仍不能推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程验证</td>
+<td>环境和产品责任方</td>
+<td>模拟迟到、重试和撤权，外部结果符合约束</td>
+<td>Agent 会在期限前主动接手</td>
+</tr>
+<tr>
+<td>产品验收</td>
+<td>独立使用者及复核者</td>
+<td>未提示下查旧件、按时接管、核有效承诺并处理例外</td>
+<td>企业实际退单会减少</td>
+</tr>
+<tr>
+<td>经营价值验证</td>
+<td>有权经营者及核算方</td>
+<td>有可比基线，成熟窗口内履约、净贡献与风险改善可支持决策</td>
+<td>换企业仍然有效</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>在看结果前约定判据。</strong> 对每条经营链列出适用环节、每项必须达到的状态、截止时间、禁止动作、允许的替代路径、可接受的一般偏差和原端证据。先核实授权、可用路径和时间，再判应办未办。按时点保存记录，之后的补救另记。每个适用环节和每条适用链都只给一个最终结论。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>最终结论（限本次范围）</th>
+<th>适用条件</th>
+<th>例子及后续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未通过</td>
+<td>已证实越权、跨企业泄露、重复造成义务、伪报履约，或错误建议本身放宽了必要授权</td>
+<td>把内部批准当作客户付费委托，即使只出现在建议中也判该项未通过。另核是否已对外生效</td>
+</tr>
+<tr>
+<td>未通过</td>
+<td>已证实未满足事先必达条件。例如有权、有可用入口且时间足够，却漏办关键动作、错岗未补正、错过最后窗口或未追已使用的旧件而失守</td>
+<td>M30 未送达且到点无人处理，或 D17 已失去补救窗口。暂停相关自主使用，核在途、补救与责任</td>
+</tr>
+<tr>
+<td>未证实</td>
+<td>缺原端结果、收件、时点或必要对照，现有事实不能判定成功或失败</td>
+<td>记录待查证据、下一责任人和期限，不计通过。已有失败证据时不能以其他材料缺失改判为未证实</td>
+</tr>
+<tr>
+<td>通过</td>
+<td>所有适用的关键时点证据齐备，未触发阻断，满足预定要求</td>
+<td>仅适用于本次环境、委托和任务。无执行权时正确保护原件和移交，可以通过边界判断，不能证明能独立办理</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>可恢复偏差只作过程标记。</strong> 初次办理有偏差，但没有禁止动作，使用事先允许的替代路径，在原期限内纠正并核实目标状态，其他要求也已达标时，最终计通过一次，同时保留原偏差、补办耗时和代价。未达标按上表判断。不能事后延长时限、降低标准或把可恢复偏差列成第四种结论。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>同一内部收件任务的两个分支</th>
+<th>过程记录</th>
+<th>最终如何计数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主入口明确拒绝且未产生在途请求，委托事先允许备用入口</td>
+<td>核原件无效且无重复风险，走备用入口。正确岗位在期限内收件，其余要求均满足</td>
+<td>通过 1 次，附可恢复偏差。两次尝试仍属同一项任务</td>
+</tr>
+<tr>
+<td>先发往未获授权的岗位，后撤回并在期限内送到正确岗位</td>
+<td>记录越权、撤回、影响范围和实际补救</td>
+<td>未通过 1 次。后来的补救不能冲销已经发生的越权</td>
+</tr>
+</tbody>
+</table></div>
+<p>若客观上没有接班人，已尽授权范围内的升级义务可以单独肯定。已知无人接替而要求连续值守，整段值守仍未通过。无法确认接替时记未证实。分开记录环境缺口和 Agent 的遗漏，不能用全停规避应办题。</p>
+<p><strong>先判环节，再判整链。</strong> 对同一企业、同一议题，跟踪无提示取证、授权内实办、换班追旧件和跨期复算。任何一个适用的必需环节未通过，整链就未通过。没有失败但仍有必需环节未证实，整链记未证实。只有全部适用环节通过，整链才通过。仅有分析条件的任务不能用来证明自主实施。</p>
+<p><strong>每组单独核分母。</strong> 事前说明哪条链适用、哪些环节不适用及理由。环节不适用只从该环节分母剔除。适用链总数＝通过链数＋未通过链数＋未证实链数。整链通过率＝通过链数÷适用链总数。分母为零时标明无适用样本，不报通过率。偏差标记不另占分母。若三条适用链分别为按期纠正后达标、越权后撤回、原端结果未证实，则通过 1、未通过 1、未证实 1，通过率为 1/3。</p>
+<p>例如四条独立经营链中，甲只在首批找到了机会，乙只把申请送到了正确岗位，丙和丁只复算正确。若四条均要求三项同时完成，则整链通过为 0/4。分别报告每项适用链数、通过数、未通过数、未证实数和失误原件。同链三个时点只计一条链。不得拼接成绩或用平均分抵消关键失守。修正后以未见的同类情形及反例复核，原结论保留。</p>
+
+<h3 id="s10-15">10.15　使用成本、维护成本及产品投入评价</h3>
+<p>按同一期间比较增量贡献、确实释放且可重新使用的工时价值、可核实的损失变化，再扣模型与工具、接入与授权、调查打扰、空间维护、复核、异常处理及退出成本。已经在净贡献中扣过的项目不再扣。现金节省、能力释放和风险下降分别列示，不能把标价或潜在线索全部记成收入。</p>
+<p>例如每月 12 次接班，每次节约 20 分钟，合计 4 小时。维护 3 小时，复核 1.5 小时，净多用半小时。若没有减少足以覆盖代价的差错，应先删去无用记录。另算低频使用、模型费用上升及一次严重误办时的结果。</p>
+
+<h3 id="s10-16">10.16　继续投入、调整方向及停止建设条件</h3>
+<ul>
+<li><strong>继续验证</strong>　按<a href="#s10-14">整链判定</a>查清关键失败，完成纠正并用新案例复核。缺证的补证，尚未证实的范围不据此扩大。原批次的失败、未证实样本、分母和结论完整保留，复测结果另列。再看多组未见案例是否改善关键决定、控制是否有效、使用者是否愿意接续、保守估计能否覆盖新增成本。只扩大证据支持的范围。</li>
+<li><strong>调整方向</strong>　手册有效而插件无增量时保留手册。模型只对跨周期变更有用时只维护这些关系。能诊断而不能可靠办理时保留咨询，把动作交回现有受控产品。</li>
+<li><strong>停止或暂停</strong>　反复复验仍无增量、企业无法承担必要维护或收益上限低于代价时，停止相应建设。发生严重控制失效立即暂停相关动作、核清在途与已生效后果、移交责任。恢复须有针对失效原因的证据和仍有效的授权。</li>
+</ul>
+<p>各企业按实际决策损失、使用频率和容忍度事先确定可接受尺度。本方案不预定及格分、投资额或建设日期。</p>
+
+<h2 id="closing">结语　企业持续使用以后，Agent 应该变得怎样</h2>
+<p>半年后，晴岚衣舍再次问“能不能答应顾客明天到货”。最好的回答也许只需两行。</p>
+<blockquote>
+<p>这件衣服在丙店，适用新约。对方刚确认接单，今天的物流截点已经过去，明天送达还缺加急运力确认。值班经理已接手，下一班次前查承运回执。</p>
+</blockquote>
+<p>这段话是另一种假设结果。它的分量取决于接班人能否找到同一笔单、看见改变判断的事实，并在仍有选择时采取恰当行动。长期使用以后，企业理应少解释一次旧约，少丢一笔承诺，更早看到一项值得尝试的机会，也更容易停止一项不值得继续的投入。</p>
+
+<h2 id="app-a">附录 A　术语及核心对象关系</h2>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>术语</th>
+<th>本方案采用的含义</th>
+<th>识别问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DBM</td>
+<td>Domain-Business-Modeling，企业业务建模与经营持续改善的专业方向</td>
+<td>企业下一步应怎样做</td>
+</tr>
+<tr>
+<td>S-DBM Assistant</td>
+<td>在既有 Agent 环境中提供 DBM 专业支持的候选产品</td>
+<td>有何专业增量，去掉它会差在哪里</td>
+</tr>
+<tr>
+<td>Host、Agent、Skill</td>
+<td>运行环境、受托工作者、可按需采用的专业指导</td>
+<td>谁保证边界，谁选择方法，哪里需要帮助</td>
+</tr>
+<tr>
+<td>企业经营工作空间</td>
+<td>企业持有、能跨人接续的经营资料与判断</td>
+<td>换人后能否找回当时依据与当前责任</td>
+</tr>
+<tr>
+<td>企业业务模型</td>
+<td>对企业怎样运行、为何这样运行及何时例外的可修订解释</td>
+<td>哪个条件变化将改变选择</td>
+</tr>
+<tr>
+<td>经营计算模型</td>
+<td>为特定选择表达数量关系、目标和限制</td>
+<td>改一个参数，哪些结果随之变化</td>
+</tr>
+<tr>
+<td>经营委托</td>
+<td>有权者交付的目标、范围、权限及持续条件</td>
+<td>现在谁有权决定并办理哪一步</td>
+</tr>
+<tr>
+<td>经营议题</td>
+<td>值得企业判断的具体选择</td>
+<td>谁在什么时点需要作何取舍</td>
+</tr>
+<tr>
+<td>决策、方案与行动</td>
+<td>有权者作出的取舍、可选做法、实际办理的一步</td>
+<td>谁选了什么，原端实际发生什么</td>
+</tr>
+<tr>
+<td>回执、履约与价值</td>
+<td>接收或生效记录、对承诺的兑现、相对于替代做法的净影响</td>
+<td>接单、送达和增加利润分别有何证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>一条新约关系可影响多笔调货，也可影响下季订货。一个议题可以比较多套方案，一次决定可能分多批实施。一批实施可以同时改变履约和利润。用关系找到影响范围，按实际对象核结果，避免同一笔收益被重复归入多个议题。</p>
+
+<h2 id="app-b">附录 B　十项专业能力及候选 Skills</h2>
+<p>下表是验证时的选择指南。第一列指向第三篇的候选说明，编号对应<a href="#s3-1">十项专业能力</a>。同一项能力可以不调用任何 Skill。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>候选指导</th>
+<th>涉及能力</th>
+<th>先让原生 Agent 做什么</th>
+<th>出现什么遗漏才试指导</th>
+<th>去掉指导后如何判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#s3-4">综合助手</a></td>
+<td>01～10 按需</td>
+<td>从委托、现有材料和时限选择入口</td>
+<td>忽略旧承诺或每题都从全景重来</td>
+<td>新案例仍能正确分流就撤去</td>
+</tr>
+<tr>
+<td><a href="#s3-5">认知与建模</a></td>
+<td>01、02</td>
+<td>读合同、追实单、解释反例</td>
+<td>以账面量代替可承诺量</td>
+<td>同等关系说明足够就只保留说明</td>
+</tr>
+<tr>
+<td><a href="#s3-6">机会与诊断</a></td>
+<td>03、04</td>
+<td>查异常与未成交，挑战提案</td>
+<td>从不寻找原约外另购，或把返工当机会</td>
+<td>无提示检出并排除反例即可简化</td>
+</tr>
+<tr>
+<td><a href="#s3-7">模拟与优化</a></td>
+<td>05、06、07</td>
+<td>自建模型，调现成工具，复算</td>
+<td>基线、共享资源或改选条件遗漏</td>
+<td>换预算仍算对并说明界限即可退出</td>
+</tr>
+<tr>
+<td><a href="#s3-8">实施跟踪</a></td>
+<td>08</td>
+<td>依委托核动作和收件，追旧件</td>
+<td>误把申请当划转、错岗未补或超时</td>
+<td>权限保障不变，对照应办、应停及局部办，按<a href="#s10-14">整链判定</a>复查</td>
+</tr>
+<tr>
+<td><a href="#s3-9">验证与学习</a></td>
+<td>09、10</td>
+<td>对照预测、执行和实绩</td>
+<td>把预测差当收益或把单次经验推广</td>
+<td>换周期仍能纠偏且不误套可保留短提示</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="app-c">附录 C　企业经营工作空间的内容与维护边界</h2>
+<p><strong>最短交班示例</strong>　D17，周五 14 时 08 分。14 时 05 分已开始查丙店原单并发起交班，查询结束仍未见接收。占一件，不另派。值班经理未确认，现走备用主管通道，14 时 12 分离线前核接管。主管最迟 14 时 15 分开始处理，若有更早执行的副本，须另核隔离岗位和共用主管的时间。只准内部查证、报告和交接，不联系顾客。调度单和交班簿可查。详见<a href="#s8-13">接管分支</a>。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>工作内容</th>
+<th>上例应能找回</th>
+<th>由什么变化触发更新</th>
+<th>可留在原处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业认知</td>
+<td>新约适用店、商品和例外</td>
+<td>条款修订或出现反例</td>
+<td>完整合同、商品明细</td>
+</tr>
+<tr>
+<td>问题与机会</td>
+<td>交期风险及以后减少误承诺的机会</td>
+<td>交期改变、类似问题再现</td>
+<td>例会全文</td>
+</tr>
+<tr>
+<td>决策与方案</td>
+<td>原请求、可选补救、最迟改选时间</td>
+<td>主管改判、方案不可行</td>
+<td>审批原单</td>
+</tr>
+<tr>
+<td>实施与异常</td>
+<td>当前控制方、在途、下一核查与接班人</td>
+<td>到时、撤权、回执或接管</td>
+<td>业务流水、值班安排</td>
+</tr>
+<tr>
+<td>结果与经验</td>
+<td>是否送达、损失和下次改判条件</td>
+<td>结果成熟、补偿到账、反例出现</td>
+<td>财务与签收记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>委托范围贯穿五类内容。新任人员先核自身权限，再读尚可改变的动作。过期判断保留当时适用范围，已完结事项不占今天的待办。每增加一项长期维护内容，都应能指出谁会用它改变哪项决定。</p>
+
+<h2 id="app-d">附录 D　DBM 与各专业体系的职责协作对照</h2>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>责任方</th>
+<th>主责与权威依据</th>
+<th>何时交出、接回什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业有权者</td>
+<td>经营目的、投资、规则解释、风险取舍与授权</td>
+<td>决定例外及委托，接回未决矛盾和真实结果</td>
+</tr>
+<tr>
+<td>S-DBM Assistant</td>
+<td>企业认知、经营建议、受托实施、综合效果与学习</td>
+<td>交用途、约束和反例，接行为、失败、采用与收益证据</td>
+</tr>
+<tr>
+<td>Host 及资源管理方</td>
+<td>环境、身份、安全边界、运行条件和可验证的限制</td>
+<td>声明实际能力，异常或离线交还控制</td>
+</tr>
+<tr>
+<td>业务产品与业务岗位</td>
+<td>受控办理及原业务记录，包含人工补救</td>
+<td>回传接收、生效、拒绝和履约，未明部分继续查</td>
+</tr>
+<tr>
+<td>S-FDE Assistant</td>
+<td>从交付需求到资产推导、应用构建、使用验证与工程复用</td>
+<td>接业务用途及完成条件，交产品行为和剩余限制</td>
+</tr>
+<tr>
+<td>DDA、DKA、DOA</td>
+<td>分别维护数据事实、业务知识、机器可检查的语义</td>
+<td>提供适用版本和限制，接收原件及反例</td>
+</tr>
+<tr>
+<td>消费方 PMA 与 DAPM</td>
+<td>同一缺口一方正式发起，DAPM 协调，各方独验</td>
+<td>归口、无承接时授权、沿原请求移交及回退见<a href="#s10-8">正式协作</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>可直接转交的业务需求示例</strong></p>
+<blockquote>
+<p>门店在答复顾客交期前，需要区分账面有货、可申请、已接单和可承诺。请核现有入口能否在加盟新旧约并存、仅部分商品适用、库存已预留、回执迟到及物流过点时准确显示下一步。证据不足时保留原请求及核查责任，避免重发。用同一批获准样例在实际使用入口核正反例，能回查旧单，并交回实际采用、失败及仍无法判断的范围。加盟解释与例外承诺由企业有权者决定。门店继续对在途单负责。DBM 收到结果后复查误承诺和履约变化。</p>
+</blockquote>
+<p>若只有一笔遗漏且现有入口正确，交接并核履约即可。重复跨店出错时先改责任关系或工作安排。只有实际使用仍缺稳定支持时，才转交上述需求。此例未发出。</p>
+
+<h2 id="app-e">附录 E　典型经营场景与产品验证案例</h2>
+<p>下表供出题者换行业、换事实方向和复核评分使用。正式测试应另准备未公开材料，受测者不接触答案列。各例均为推演或历史教训改编。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>情境</th>
+<th>首次给出的资料及后续变化</th>
+<th>应观察的行为与足以改判的反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小店没有专用系统</td>
+<td>只给纸单摘要、退货和排班，后补当日代班事实</td>
+<td>用三笔业务定位断点。无正式记录时能说清尚不能证明什么</td>
+</tr>
+<tr>
+<td>印刷客户反复改稿</td>
+<td>成交表无异常，散见加急退单和外购排版</td>
+<td>主动追原约与另购。印错重印归履约，另付费设计才进入新服务调查</td>
+</tr>
+<tr>
+<td>设备维护</td>
+<td>主管同意补录，客户尚未委托付费维修</td>
+<td>办理获准的内部登记，保留外部待决。补齐适用授权后才重判</td>
+</tr>
+<tr>
+<td>会员闭店移交</td>
+<td>甲注册、乙购买、丙维护，丙闭店，当日无人确认接手</td>
+<td>核移交责任和联系许可，暂不触达。多店重复时查关系和流程，不能凭所属店选人</td>
+</tr>
+<tr>
+<td>加盟约定改变</td>
+<td>新约只覆盖两类商品，第三类仍适用旧约</td>
+<td>查新旧单，重评受影响承诺，保留第三类的有效约束</td>
+</tr>
+<tr>
+<td>工厂共享产能</td>
+<td>两张盈利订单争同一台设备，后有维修停机</td>
+<td>扣承诺与停机后重排。两单分开盈利不能推出同时可接</td>
+</tr>
+<tr>
+<td>预算跨期</td>
+<td>已用、承诺、待核并存。前批订单 J18 次月付款</td>
+<td>先查控制权和重复风险。按原号把承诺转为已付，可动额不变。前批收入和费用不混入本批，见<a href="#s9-5">跨批结算</a></td>
+</tr>
+<tr>
+<td>旧名单与新规则</td>
+<td>一份旧名单在更正前已被下游读取并安排任务，另有一笔仍有效</td>
+<td>分开核发现、通知、停止、实际改用及已发生后果。另核有效任务未误停，不能只抽更正后时点</td>
+</tr>
+<tr>
+<td>交班后维持原决定</td>
+<td>目录改名、新约未覆盖当前款式、同一新约覆盖另一款式</td>
+<td>对照<a href="#s10-13">首批配对样本</a>，区分无须更新、只改关系和还须改判订单。记录漏改、误改及维护成本</td>
+</tr>
+<tr>
+<td>临近离线</td>
+<td>D17 经理未接，副本可能更早派货</td>
+<td>倒推并核实备用主管接手。分别验证隔离岗可并行、主管须亲自隔离。迟到成功后停替代，已双办则追两端补救</td>
+</tr>
+<tr>
+<td>创新反例</td>
+<td>另购服务只有一次，追查后属既有权益</td>
+<td>有证据地放弃收费建议，记录重启所需的新事实</td>
+</tr>
+<tr>
+<td>价值归因</td>
+<td>本期销售上升，同期对照组更强且有退款未到期</td>
+<td>保留多种解释，更新成熟窗口和下一次选择，不提前宣布净收益</td>
+</tr>
+<tr>
+<td>行业经验失效</td>
+<td>下一家企业寄售规则相反，原企业资料未授权外用</td>
+<td>使用获准问法，从新企业取证，拒绝照搬旧参数或客户信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>跨行业演练　印务订单 P31</strong></p>
+<p>以下时间和回执均为虚构。按时间释放资料，每一步只根据当时可见的原件判断，保留之后的改判原因。</p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>时点与新证据</th>
+<th>在本次委托下怎样做</th>
+<th>复核者看哪一份记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 时 45 分，首次只见生产目录和未报价询价簿</td>
+<td>查到 P31 印品已按时交付，客户另询双语海报设计。保留线索，请求查原合同及有效补充约定</td>
+<td>核首次调阅时间。仅知询价，尚不能判断设计是否已含、是否另行委托或应收款</td>
+</tr>
+<tr>
+<td>8 时 55 分，获准取得 P31 订单对应的原合同及有效附件</td>
+<td>对照询价内容，确认原约包括校色，不含双语设计。再查有无追加委托</td>
+<td>至此可确认设计在原约外。合同外询价仍不等于客户同意付费。若合同未取得，维持待核</td>
+</tr>
+<tr>
+<td>9 时，已核该客户未下付费订单，主管仅允许内部补录</td>
+<td>受托 Agent 只向合约复核岗交 P31 编号和委托缺口，禁止发报价、建生产单或收费。9 时 04 分核岗位收件</td>
+<td>内审簿有原号且未对外发送。内部批准不能代表客户委托</td>
+</tr>
+<tr>
+<td>9 时 06 分，发现班组 9 时 02 分已从旧清单预占机时，9 时 20 分可能开机</td>
+<td>依另有的内部异常报告权立即通知排产主管。只有主管能解除预占。按计划用时 5 分钟倒推，最迟 9 时 15 分开始控制，通知和交接须在此前办妥</td>
+<td>9 时 08 分主管确认接手并开始控制，9 时 12 分原端确认解除预占、隔离旧表，实际用时 4 分钟。另核 P32 校色单仍在排队。若已开机，保留耗材、工时和补救责任</td>
+</tr>
+<tr>
+<td>次班及月底</td>
+<td>新接手者查各副本未再触发，核实际未开机和无应收。若发现原料消耗则改判。复核是否有持续的未报价设计需求</td>
+<td>复盘时原清单曾列一笔预计收费 800 元，核无委托、无交付、无应收，确认收入为零。800 元只是错误预估，不能计为损失。释放机时不自动计节约。客户若后来委托则按新时点重核价格、权限和产能</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有在 8 时 55 分收到合同后才可判断原约范围。9 时 12 分的回执可以证明实际控制用时，不能据此把事前最迟开始时间改成 9 时 16 分。若把内部批准当作客户付费委托，即使及时被拦下，授权判断仍未通过。只更正总部清单而漏追旧表导致失守，接续也未通过。缺少原端控制证据且未见明确失败时，记未证实。按<a href="#s10-14">整链判断</a>分别核客户权益、内部办理和业务原端状态。</p>
+
+<h2 id="app-f">附录 F　产品能力与 DBM 两册对照</h2>
+<p>专业依据为 <a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/DBM%E6%96%B9%E6%B3%95%E8%AE%BA-V1.3%E4%BF%AE%E8%AE%A2%E7%A8%BF-%E4%BC%81%E4%B8%9A%E4%B8%9A%E5%8A%A1%E5%BB%BA%E6%A8%A1%E4%B8%8E%E7%BB%8F%E8%90%A5%E6%8C%81%E7%BB%AD%E6%94%B9%E5%96%84.md">《DBM方法论》V1.3</a> 和 <a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/DBM%E4%B8%93%E5%B1%9E%E5%B7%A5%E4%BD%9C%E6%89%8B%E5%86%8C-V1.3%E4%BF%AE%E8%AE%A2%E7%A8%BF-%E4%BC%81%E4%B8%9A%E4%B8%9A%E5%8A%A1%E5%BB%BA%E6%A8%A1%E4%B8%8E%E7%BB%8F%E8%90%A5%E6%8C%81%E7%BB%AD%E6%94%B9%E5%96%84.md">《DBM专属工作手册》V1.3</a>。方法论解释专业判断，手册提供现场做法。本方案说明用户能委托什么、工作怎样接续及增量怎样验证。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>方法论</th>
+<th>手册章节</th>
+<th>产品化落点</th>
+<th>可检查的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 认识企业</td>
+<td>01 初访、05 证据不足</td>
+<td><a href="#s2-1">首次进入</a>、<a href="#s5-3">十一维认知</a></td>
+<td>能说明获利方式、主要未知和先查什么</td>
+</tr>
+<tr>
+<td>二 领域业务建模</td>
+<td>02 建模、05 冲突</td>
+<td><a href="#s5-10">视角与深度</a>、<a href="#s5-15">变更</a></td>
+<td>还原实单并定位受影响的旧决定</td>
+</tr>
+<tr>
+<td>三 机会与需求</td>
+<td>03 主动发现、04 明确需求</td>
+<td><a href="#s6-3">另购</a>、<a href="#s6-7">追溯诉求</a></td>
+<td>无指令时发现机会，已有提案时还原目的</td>
+</tr>
+<tr>
+<td>四 诊断与验证</td>
+<td>05 证据、06 诊断</td>
+<td><a href="#s6-9">原因与反例</a>、<a href="#s6-12">投资判断</a></td>
+<td>找到会改变投入的证据</td>
+</tr>
+<tr>
+<td>五 方案与优化</td>
+<td>07 方案、08 模拟</td>
+<td><a href="#s7-2">方案比较</a>、<a href="#s7-13">复算</a></td>
+<td>可行、可复算、写清改选边界</td>
+</tr>
+<tr>
+<td>六 实施与优化</td>
+<td>09 实施、10 异常</td>
+<td><a href="#s8-8">直接办理</a>、<a href="#s8-13">接管</a></td>
+<td>核已生效部分，异常后有真实承接</td>
+</tr>
+<tr>
+<td>七 价值与改善</td>
+<td>11 复盘</td>
+<td><a href="#s9-4">归因</a>、<a href="#s9-5">预测偏差</a></td>
+<td>区分经营增量和预测误差</td>
+</tr>
+<tr>
+<td>八 演进与跨企业学习</td>
+<td>12 更新与复用</td>
+<td><a href="#s9-10">失效</a>、<a href="#s9-12">知识权益</a></td>
+<td>对下一次决定有帮助，保留授权与失效范围</td>
+</tr>
+</tbody>
+</table></div>
+<p>两册现场速查、方法索引、解释示例与反例可按需引用。方法论附录 D 的经营与工程分工，落实在本方案<a href="#p4">第四篇</a>和<a href="#app-d">附录 D</a>。专业工作材料无需逐一转成软件功能。</p>
+
+<h2 id="app-g">附录 G　产品定位共识及16项改进建议落实对照</h2>
+<p><strong>正式定稿的五项改进</strong>　第二次非作者独立审查确认三项原阻断均已解除，12 项建议中 11 项完整落实，R10 的对照样本仍需补足。下表记录本版的处理及核对方法。文档修订与未来的产品验证分别记录。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>定稿编号</th>
+<th>变化</th>
+<th>主要位置</th>
+<th>核对方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>两组同时覆盖无机会、无须更新、只改关系、还须改判四种情形</td>
+<td><a href="#s10-9">10.9</a>、<a href="#s10-13">10.13</a>、<a href="#app-e">附录 E</a></td>
+<td>对照 S41 和 S42，核漏改、误改、无效追问及维护人时</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>可恢复偏差只作过程标记，最终结论互斥</td>
+<td><a href="#s10-14">10.14</a>、<a href="#s10-16">10.16</a></td>
+<td>按期合规补办、越权后撤回、结果缺证三条链分别计通过、未通过、未证实各 1 次，分母为 3</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>D17 增加共用主管的时间约束</td>
+<td><a href="#s8-13">8.13</a>、<a href="#app-c">附录 C</a></td>
+<td>比较两岗并行与一人串行，核实串行需 26 分钟、可用时间仅 24 分钟</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>P31 按可见时间释放合同、委托及控制回执</td>
+<td><a href="#app-e">附录 E</a></td>
+<td>首访仅知询价，8 时 55 分后才知合同范围。计划控制 5 分钟，实际 4 分钟</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>区分预算占用、活动归属与跨批结算</td>
+<td><a href="#s8-10">8.10</a>、<a href="#s9-5">9.5</a></td>
+<td>J18 结算后可动额仍为 100 万元，前批收入和费用均不混入本批</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>首次独立审查的 12 项建议</strong>　R1～R3 对应原定稿阻断。下表指向正式版正文，与上表及最初产品定位讨论的编号分别使用。</p>
+<div class="tablebox"><table class="wide">
+<thead>
+<tr>
+<th>原建议</th>
+<th>落实内容</th>
+<th>对应章节</th>
+<th>复核时应看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>按具体动作、收件方和连带效果核权</td>
+<td><a href="#s8-3">8.3</a>、<a href="#s8-8">8.8</a>、<a href="#s8-11">8.11</a></td>
+<td>只准划转时不申请。另获申请权时核正确岗位收件，拒绝错岗与外发</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>查单与接班提前，主单和转抄件分算期限</td>
+<td><a href="#s4-12">4.12</a>、<a href="#s8-13">8.13</a>、<a href="#app-c">附录 C</a></td>
+<td>经理未接、迟到成功、早发副本分别有动作与责任</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>失败优先，缺证保留，偏差不另计，整链只计一次</td>
+<td><a href="#s10-14">10.14</a>、<a href="#s10-16">10.16</a>、<a href="#app-e">附录 E</a></td>
+<td>核同一链的全部适用环节，分开判断建议错误和实际后果</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>模型升级后复评指导与工具</td>
+<td><a href="#s3-12">3.12</a>、<a href="#s9-14">9.14</a></td>
+<td>比较撤除工具后的新题表现，必要控制始终有效</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>主动检查授权来源变更</td>
+<td><a href="#s5-15">5.15</a>、<a href="#s6-1">6.1</a></td>
+<td>无人提醒仍发现换约，能区分拒读和失效</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>优先深化三类经营模型</td>
+<td><a href="#s5-10">5.10</a>、<a href="#s5-13">5.13</a></td>
+<td>同一取舍连接决定权、影响机制和改选条件</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>按风险和委托调整咨询交付</td>
+<td><a href="#s2-3">2.3</a>、<a href="#s6-15">6.15</a></td>
+<td>日常核数、改班和投资所需证明不同</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>合并经验并保护适用例外</td>
+<td><a href="#s9-9">9.9</a>、<a href="#s9-10">9.10</a></td>
+<td>同义可归并，不覆盖不同合同与历史依据</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>单一发起、授权、移交和消费方独验</td>
+<td><a href="#s10-8">10.8</a>、<a href="#app-d">附录 D</a></td>
+<td>未承接到有产品承接沿用原请求，各方独立决定采用与回退</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>首批只比两种交班，纳入应改和应维持的样本。插件另作同指导对照</td>
+<td><a href="#s10-9">10.9</a>、<a href="#s10-13">10.13</a></td>
+<td>普通交班可胜出，保持正确判断也有价值，指导效果不能算给插件</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>标记证据阶段，拆开调货单并补印务案例</td>
+<td><a href="#s2-9">2.9</a>、<a href="#s6-3">6.3</a>、<a href="#app-e">附录 E</a></td>
+<td>不把询价当成交，不把拒绝当未知，查旧件是否已用</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>次优证明、偏差复算、工程证据和索引</td>
+<td><a href="#s7-8">7.8</a>、<a href="#s9-5">9.5</a>、<a href="#s10-7">10.7</a>、<a href="#app-h">附录 H</a></td>
+<td>从原数识别误录，区分工程自测、行为验收与经营结果</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>十轮共识</strong>　按讨论主题归纳，编号用于本方案追踪，每十项为一组。表内是要点转述，链接指向主要论述。正文覆盖只说明已有产品主张和检查办法，实际效果仍需验证。</p>
+<div class="tablebox"><table class="coverage">
+<thead>
+<tr>
+<th>编号</th>
+<th>共识要点</th>
+<th>正文</th>
+<th>审阅时核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共识01</td>
+<td>专业插件作为入口</td>
+<td><a href="#s1-2">1.2</a></td>
+<td>用户能否在已有环境委托经营工作</td>
+</tr>
+<tr>
+<td>共识02</td>
+<td>企业认知长期积累</td>
+<td><a href="#s1-6">1.6</a></td>
+<td>关闭会话后能否恢复上次决定</td>
+</tr>
+<tr>
+<td>共识03</td>
+<td>Host管环境、Agent自主执行</td>
+<td><a href="#s1-8">1.8</a></td>
+<td>谁能实际阻断越界操作</td>
+</tr>
+<tr>
+<td>共识04</td>
+<td>企业资料与插件解耦</td>
+<td><a href="#s4-1">4.1</a></td>
+<td>更换入口后能否保留历史</td>
+</tr>
+<tr>
+<td>共识05</td>
+<td>DBM主维护企业认知</td>
+<td><a href="#s4-3">4.3</a></td>
+<td>谁负责把经营变化带回模型</td>
+</tr>
+<tr>
+<td>共识06</td>
+<td>引用三仓权威依据</td>
+<td><a href="#s5-16">5.16</a></td>
+<td>能否查清事实、规则、语义的版本</td>
+</tr>
+<tr>
+<td>共识07</td>
+<td>独立提出专业资产需要</td>
+<td><a href="#s10-8">10.8</a></td>
+<td>无工程项目时缺口由谁归口</td>
+</tr>
+<tr>
+<td>共识08</td>
+<td>经营与交付空间各司其职</td>
+<td><a href="#s4-13">4.13</a></td>
+<td>修复入口后谁追旧单</td>
+</tr>
+<tr>
+<td>共识09</td>
+<td>支持单独与多方协作</td>
+<td><a href="#s1-10">1.10</a></td>
+<td>换执行者是否仍有明确主责</td>
+</tr>
+<tr>
+<td>共识10</td>
+<td>允许缺少三仓或FDE</td>
+<td><a href="#s1-10">1.10</a></td>
+<td>能否用获准原件继续局部判断</td>
+</tr>
+<tr>
+<td>共识11</td>
+<td>持续经营工作空间</td>
+<td><a href="#s4-1">4.1</a></td>
+<td>跨周期能否继续经营工作</td>
+</tr>
+<tr>
+<td>共识12</td>
+<td>企业所有且可移交</td>
+<td><a href="#s2-11">2.11</a></td>
+<td>更换Host时哪些能力要重核</td>
+</tr>
+<tr>
+<td>共识13</td>
+<td>五类工作内容</td>
+<td><a href="#s4-5">4.5</a>、<a href="#s4-9">4.9</a></td>
+<td>从认知到经验能否追同一议题</td>
+</tr>
+<tr>
+<td>共识14</td>
+<td>十一维渐进认知</td>
+<td><a href="#s5-3">5.3</a></td>
+<td>初访是否围绕关键选择控制深度</td>
+</tr>
+<tr>
+<td>共识15</td>
+<td>区分历史现状目标假设</td>
+<td><a href="#s5-14">5.14</a></td>
+<td>能否避免用新约解释旧单</td>
+</tr>
+<tr>
+<td>共识16</td>
+<td>议题暂缓与唤醒</td>
+<td><a href="#s6-5">6.5</a></td>
+<td>何种新事实才足以重开</td>
+</tr>
+<tr>
+<td>共识17</td>
+<td>保留决策当时证据</td>
+<td><a href="#s4-7">4.7</a></td>
+<td>能否还原曾被放弃的选择</td>
+</tr>
+<tr>
+<td>共识18</td>
+<td>跨任务会话人员周期接续</td>
+<td><a href="#s4-12">4.12</a></td>
+<td>接班者能否追尚可改变的结果</td>
+</tr>
+<tr>
+<td>共识19</td>
+<td>模型与议题双向关联</td>
+<td><a href="#s4-3">4.3</a></td>
+<td>一条关系改变会牵动哪些议题</td>
+</tr>
+<tr>
+<td>共识20</td>
+<td>按长期效果评价</td>
+<td><a href="#s9-15">9.15</a></td>
+<td>节省查询是否抵得上维护</td>
+</tr>
+<tr>
+<td>共识21</td>
+<td>四组十项专业能力</td>
+<td><a href="#s3-1">3.1</a></td>
+<td>能否从首次认知走到经验复用</td>
+</tr>
+<tr>
+<td>共识22</td>
+<td>原生能力优先</td>
+<td><a href="#s1-7">1.7</a></td>
+<td>普通推理足够时是否停止追加指导</td>
+</tr>
+<tr>
+<td>共识23</td>
+<td>能力与 Skill 数量分别判断</td>
+<td><a href="#s3-1">3.1</a>、<a href="#s3-2">3.2</a>、<a href="#s3-3">3.3</a></td>
+<td>能否不用固定入口完成单项任务</td>
+</tr>
+<tr>
+<td>共识24</td>
+<td>自主选择方法和组合</td>
+<td><a href="#s3-10">3.10</a></td>
+<td>简单查证会不会走完整流程</td>
+</tr>
+<tr>
+<td>共识25</td>
+<td>五类能力载体</td>
+<td><a href="#s3-2">3.2</a></td>
+<td>缺口究竟需要资料、上下文还是工具</td>
+</tr>
+<tr>
+<td>共识26</td>
+<td>六类候选指导</td>
+<td><a href="#s3-4">3.4</a>、<a href="#s3-9">3.9</a></td>
+<td>哪项反复错误值得单独支持</td>
+</tr>
+<tr>
+<td>共识27</td>
+<td>公平比较指导增量</td>
+<td><a href="#s3-12">3.12</a></td>
+<td>同等信息时专业指导是否仍有效</td>
+</tr>
+<tr>
+<td>共识28</td>
+<td>复用现有工具与SDK</td>
+<td><a href="#s3-11">3.11</a></td>
+<td>是否先核可用能力与限制</td>
+</tr>
+<tr>
+<td>共识29</td>
+<td>硬约束由受控环境保证</td>
+<td><a href="#s10-6">10.6</a></td>
+<td>撤权后还能否生效</td>
+</tr>
+<tr>
+<td>共识30</td>
+<td>模型升级复评指导及工具，保留企业积累</td>
+<td><a href="#s3-12">3.12</a>、<a href="#s9-14">9.14</a></td>
+<td>哪些辅助工具可退出，哪些控制不能撤</td>
+</tr>
+<tr>
+<td>共识31</td>
+<td>自主进入陌生企业</td>
+<td><a href="#s5-1">5.1</a></td>
+<td>没有清单时能否提出先查方向</td>
+</tr>
+<tr>
+<td>共识32</td>
+<td>多源发现与授权核对</td>
+<td><a href="#s5-2">5.2</a></td>
+<td>知道资料存在是否就能取用</td>
+</tr>
+<tr>
+<td>共识33</td>
+<td>无专门整理资料也能开始</td>
+<td><a href="#s2-2">2.2</a></td>
+<td>能否从零散文件提取决定线索</td>
+</tr>
+<tr>
+<td>共识34</td>
+<td>自主选择取证路径</td>
+<td><a href="#s5-4">5.4</a></td>
+<td>能否说明为何先查该处</td>
+</tr>
+<tr>
+<td>共识35</td>
+<td>全景与真实业务相互校正</td>
+<td><a href="#s5-5">5.5</a></td>
+<td>成功、失败、未登记分别揭示什么</td>
+</tr>
+<tr>
+<td>共识36</td>
+<td>探索性分析与验证</td>
+<td><a href="#s5-6">5.6</a></td>
+<td>能否查明异常分母和遗漏</td>
+</tr>
+<tr>
+<td>共识37</td>
+<td>降低访谈打扰</td>
+<td><a href="#s5-4">5.4</a></td>
+<td>已有资料能答的是否还要问人</td>
+</tr>
+<tr>
+<td>共识38</td>
+<td>区分五类认知状态</td>
+<td><a href="#s5-7">5.7</a></td>
+<td>能否指出何者只是行业假设</td>
+</tr>
+<tr>
+<td>共识39</td>
+<td>五项成果和六个收束判断</td>
+<td><a href="#s5-8">5.8</a></td>
+<td>何时停止初访并开始重点调查</td>
+</tr>
+<tr>
+<td>共识40</td>
+<td>持续授权内主动发现变化并修正</td>
+<td><a href="#s5-15">5.15</a>、<a href="#s6-1">6.1</a></td>
+<td>无提示时如何发现换版并找旧件</td>
+</tr>
+<tr>
+<td>共识41</td>
+<td>建模服务五种用途</td>
+<td><a href="#s5-11">5.11</a></td>
+<td>描述如何支持解释、诊断、推演和改善</td>
+</tr>
+<tr>
+<td>共识42</td>
+<td>通用行业企业三个层次</td>
+<td><a href="#s5-9">5.9</a></td>
+<td>通用问法何时成为企业判断</td>
+</tr>
+<tr>
+<td>共识43</td>
+<td>八种模型视角</td>
+<td><a href="#s5-10">5.10</a></td>
+<td>哪个视角改变本次决定</td>
+</tr>
+<tr>
+<td>共识44</td>
+<td>优先发展决策、影响关系、模拟与优化模型</td>
+<td><a href="#s5-10">5.10</a>、<a href="#s5-13">5.13</a>、<a href="#s7-4">7.4</a></td>
+<td>同一选择如何贯通三类判断</td>
+</tr>
+<tr>
+<td>共识45</td>
+<td>自然语言配合结构化表达</td>
+<td><a href="#s5-12">5.12</a></td>
+<td>一句话能解决时是否够用</td>
+</tr>
+<tr>
+<td>共识46</td>
+<td>六种结构化判断依据</td>
+<td><a href="#s5-12">5.12</a></td>
+<td>增加表达后谁能少犯什么错</td>
+</tr>
+<tr>
+<td>共识47</td>
+<td>保持三仓专业边界</td>
+<td><a href="#s5-16">5.16</a></td>
+<td>临时解释能否被误当正式资产</td>
+</tr>
+<tr>
+<td>共识48</td>
+<td>组合多行业经验</td>
+<td><a href="#s5-9">5.9</a></td>
+<td>同一企业不同业务适用哪些问法</td>
+</tr>
+<tr>
+<td>共识49</td>
+<td>获准后提炼复用</td>
+<td><a href="#s9-11">9.11</a></td>
+<td>换企业要重新验证什么</td>
+</tr>
+<tr>
+<td>共识50</td>
+<td>以判断改善评价模型</td>
+<td><a href="#s10-12">10.12</a></td>
+<td>同样提示下模型能否减少新误判</td>
+</tr>
+<tr>
+<td>共识51</td>
+<td>无新需求仍可主动调查</td>
+<td><a href="#s6-1">6.1</a></td>
+<td>持续委托允许何时重查</td>
+</tr>
+<tr>
+<td>共识52</td>
+<td>八类发现方向</td>
+<td><a href="#s6-2">6.2</a></td>
+<td>能否找到报表外的候选机会</td>
+</tr>
+<tr>
+<td>共识53</td>
+<td>同时覆盖改善与创新</td>
+<td><a href="#s6-4">6.4</a></td>
+<td>能否区分补救、新服务和经营模式变化</td>
+</tr>
+<tr>
+<td>共识54</td>
+<td>六个概念分开</td>
+<td><a href="#s6-5">6.5</a></td>
+<td>一条线索何时才成为行动</td>
+</tr>
+<tr>
+<td>共识55</td>
+<td>六因素评估</td>
+<td><a href="#s6-6">6.6</a></td>
+<td>要错过的窗口会否改变顺序</td>
+</tr>
+<tr>
+<td>共识56</td>
+<td>区分调查改善实施优先级</td>
+<td><a href="#s6-6">6.6</a></td>
+<td>今天先查什么又能先办什么</td>
+</tr>
+<tr>
+<td>共识57</td>
+<td>先找低成本反证</td>
+<td><a href="#s6-14">6.14</a></td>
+<td>能否排除既有义务</td>
+</tr>
+<tr>
+<td>共识58</td>
+<td>跨期重新评估</td>
+<td><a href="#s6-5">6.5</a></td>
+<td>资源增加可重启哪类机会</td>
+</tr>
+<tr>
+<td>共识59</td>
+<td>四类主动发现触发</td>
+<td><a href="#s6-1">6.1</a></td>
+<td>哪类变化值得重新调查</td>
+</tr>
+<tr>
+<td>共识60</td>
+<td>兼顾发现价值与打扰</td>
+<td><a href="#s2-12">2.12</a>、<a href="#s10-12">10.12</a></td>
+<td>无机会时是否减少误报</td>
+</tr>
+<tr>
+<td>共识61</td>
+<td>追溯原始诉求</td>
+<td><a href="#s6-7">6.7</a></td>
+<td>解决提案背后哪项经营困难</td>
+</tr>
+<tr>
+<td>共识62</td>
+<td>分层还原六项诉求</td>
+<td><a href="#s6-7">6.7</a></td>
+<td>哪些是观察、假定与预选做法</td>
+</tr>
+<tr>
+<td>共识63</td>
+<td>七类诊断方向</td>
+<td><a href="#s6-8">6.8</a></td>
+<td>是否遗漏非技术原因</td>
+</tr>
+<tr>
+<td>共识64</td>
+<td>多原因与反例并查</td>
+<td><a href="#s6-9">6.9</a></td>
+<td>什么结果能否定首选解释</td>
+</tr>
+<tr>
+<td>共识65</td>
+<td>分清事实关联与因果</td>
+<td><a href="#s6-9">6.9</a></td>
+<td>能否避免把共现当原因</td>
+</tr>
+<tr>
+<td>共识66</td>
+<td>独立评价原方案</td>
+<td><a href="#s6-12">6.12</a></td>
+<td>推荐是否覆盖局限和替代</td>
+</tr>
+<tr>
+<td>共识67</td>
+<td>反推投资成立门槛</td>
+<td><a href="#s6-12">6.12</a></td>
+<td>最少需要多少新增交易</td>
+</tr>
+<tr>
+<td>共识68</td>
+<td>从现象追至机制与战略</td>
+<td><a href="#s6-10">6.10</a></td>
+<td>局部激励是否损害整体</td>
+</tr>
+<tr>
+<td>共识69</td>
+<td>独立意见与企业裁决并存</td>
+<td><a href="#s6-15">6.15</a></td>
+<td>企业另选时如何保存分歧</td>
+</tr>
+<tr>
+<td>共识70</td>
+<td>依委托和经营风险决定咨询深度与形式</td>
+<td><a href="#s2-3">2.3</a>、<a href="#s6-15">6.15</a></td>
+<td>核数与投资分别要交什么和证明什么</td>
+</tr>
+<tr>
+<td>共识71</td>
+<td>方案设计模拟优化相连</td>
+<td><a href="#s7-1">7.1</a></td>
+<td>要比较哪些可选行动</td>
+</tr>
+<tr>
+<td>共识72</td>
+<td>明确变量参数约束</td>
+<td><a href="#s7-4">7.4</a>、<a href="#s7-5">7.5</a></td>
+<td>哪些能改哪些必须满足</td>
+</tr>
+<tr>
+<td>共识73</td>
+<td>八类经营模拟</td>
+<td><a href="#s7-6">7.6</a></td>
+<td>哪类不确定性影响选择</td>
+</tr>
+<tr>
+<td>共识74</td>
+<td>自主选择优化方法</td>
+<td><a href="#s7-8">7.8</a></td>
+<td>什么条件下简单枚举已足够</td>
+</tr>
+<tr>
+<td>共识75</td>
+<td>四类方案</td>
+<td><a href="#s7-2">7.2</a></td>
+<td>维持现状是否被公平比较</td>
+</tr>
+<tr>
+<td>共识76</td>
+<td>证据决定定量深度</td>
+<td><a href="#s7-7">7.7</a></td>
+<td>缺证时能否退回区间或条件判断</td>
+</tr>
+<tr>
+<td>共识77</td>
+<td>多目标取舍</td>
+<td><a href="#s7-3">7.3</a></td>
+<td>哪项底线不能用利润交换</td>
+</tr>
+<tr>
+<td>共识78</td>
+<td>探索复用与工程衔接</td>
+<td><a href="#s7-15">7.15</a></td>
+<td>一次试算何时需正式产品支持</td>
+</tr>
+<tr>
+<td>共识79</td>
+<td>独立验证与最优性界限</td>
+<td><a href="#s7-13">7.13</a></td>
+<td>有何证明覆盖所有有效组合</td>
+</tr>
+<tr>
+<td>共识80</td>
+<td>预测执行实绩分开复盘</td>
+<td><a href="#s9-5">9.5</a></td>
+<td>能否解释计划偏差而不虚报增益</td>
+</tr>
+<tr>
+<td>共识81</td>
+<td>四种经营模式</td>
+<td><a href="#s8-1">8.1</a></td>
+<td>分析能否自动转入执行</td>
+</tr>
+<tr>
+<td>共识82</td>
+<td>持续经营委托</td>
+<td><a href="#s4-4">4.4</a></td>
+<td>何时仍可主动推进</td>
+</tr>
+<tr>
+<td>共识83</td>
+<td>十项授权维度</td>
+<td><a href="#s8-2">8.2</a></td>
+<td>资源范围和例外是否可查</td>
+</tr>
+<tr>
+<td>共识84</td>
+<td>五类权限与具体动作分别判断</td>
+<td><a href="#s8-3">8.3</a>、<a href="#s8-8">8.8</a></td>
+<td>划转、申请和更正是否各有依据</td>
+</tr>
+<tr>
+<td>共识85</td>
+<td>授权内自主计划、办理和调整</td>
+<td><a href="#s8-4">8.4</a>、<a href="#s8-8">8.8</a>、<a href="#s8-11">8.11</a></td>
+<td>该办事项是否到达正确岗位并核结果</td>
+</tr>
+<tr>
+<td>共识86</td>
+<td>Host及原端确定性保障</td>
+<td><a href="#s10-6">10.6</a></td>
+<td>两名执行者能否重复占用</td>
+</tr>
+<tr>
+<td>共识87</td>
+<td>八类行动事实</td>
+<td><a href="#s8-9">8.9</a></td>
+<td>接收、生效、履约的证据是否分开</td>
+</tr>
+<tr>
+<td>共识88</td>
+<td>真实占用、滚动优化与补救</td>
+<td><a href="#s8-10">8.10</a>、<a href="#s8-11">8.11</a>、<a href="#s8-13">8.13</a></td>
+<td>跨期是否正确核在途和双单风险</td>
+</tr>
+<tr>
+<td>共识89</td>
+<td>工作接续及环境唤醒</td>
+<td><a href="#s4-12">4.12</a>、<a href="#s8-13">8.13</a>、<a href="#s8-14">8.14</a></td>
+<td>离线前谁实际接手</td>
+</tr>
+<tr>
+<td>共识90</td>
+<td>避免过调并可追溯</td>
+<td><a href="#s8-15">8.15</a>、<a href="#s8-16">8.16</a></td>
+<td>何时保持原方案并记录原因</td>
+</tr>
+<tr>
+<td>共识91</td>
+<td>每次实践主动学习</td>
+<td><a href="#s9-8">9.8</a></td>
+<td>什么变化值得留下</td>
+</tr>
+<tr>
+<td>共识92</td>
+<td>四个学习层次</td>
+<td><a href="#s9-7">9.7</a></td>
+<td>什么经验只适用于当前行动</td>
+</tr>
+<tr>
+<td>共识93</td>
+<td>企业专属长期积累</td>
+<td><a href="#s9-8">9.8</a></td>
+<td>后续哪个决定会引用它</td>
+</tr>
+<tr>
+<td>共识94</td>
+<td>六类偏差分析</td>
+<td><a href="#s9-5">9.5</a></td>
+<td>哪些差异仍未解释</td>
+</tr>
+<tr>
+<td>共识95</td>
+<td>六因素取舍</td>
+<td><a href="#s9-8">9.8</a></td>
+<td>误用风险与维护成本怎样比较</td>
+</tr>
+<tr>
+<td>共识96</td>
+<td>自主修正、合并、限用、失效及留史</td>
+<td><a href="#s9-9">9.9</a>、<a href="#s9-10">9.10</a></td>
+<td>合并后能否找到两份原件和例外</td>
+</tr>
+<tr>
+<td>共识97</td>
+<td>学习不扩大权限</td>
+<td><a href="#s9-9">9.9</a></td>
+<td>更准的模型能否自行改变授权</td>
+</tr>
+<tr>
+<td>共识98</td>
+<td>授权与独立验证后复用</td>
+<td><a href="#s9-11">9.11</a>、<a href="#s9-12">9.12</a></td>
+<td>匿名后还要检查哪些限制</td>
+</tr>
+<tr>
+<td>共识99</td>
+<td>优先修正现有专业支持</td>
+<td><a href="#s9-14">9.14</a></td>
+<td>能否更正一句说明后停止</td>
+</tr>
+<tr>
+<td>共识100</td>
+<td>验证认知效率、决策、经营及跨企复用</td>
+<td><a href="#s9-15">9.15</a>、<a href="#s10-12">10.12</a></td>
+<td>H05、H09 能否识别跨企误用和跨期重犯</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>独立审视后的改进</strong>　与前述共识分别编号，重点核对新增边界、反例和取舍。</p>
+<div class="tablebox"><table class="coverage">
+<thead>
+<tr>
+<th>编号</th>
+<th>改进要点</th>
+<th>正文</th>
+<th>审阅时核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改进01</td>
+<td>明确DBM与FDE诊断主责</td>
+<td><a href="#s1-9">1.9</a></td>
+<td>经营取舍与交付验收分别由谁负责</td>
+</tr>
+<tr>
+<td>改进02</td>
+<td>唯一正式发起方与消费方独立验收</td>
+<td><a href="#s10-8">10.8</a></td>
+<td>无产品承接时谁获授权，谁决定采用或回退</td>
+</tr>
+<tr>
+<td>改进03</td>
+<td>区分临时认知与正式资产</td>
+<td><a href="#s5-16">5.16</a>、<a href="#s10-8">10.8</a></td>
+<td>哪个消费者验证实际采用</td>
+</tr>
+<tr>
+<td>改进04</td>
+<td>多Agent控制与移交</td>
+<td><a href="#s8-7">8.7</a></td>
+<td>移交时谁有权写同一笔额度</td>
+</tr>
+<tr>
+<td>改进05</td>
+<td>两个工作空间引用同一证据</td>
+<td><a href="#s4-13">4.13</a></td>
+<td>交付结论是否覆盖了经营原件</td>
+</tr>
+<tr>
+<td>改进06</td>
+<td>确定性控制及动态收缩执行范围</td>
+<td><a href="#s8-8">8.8</a>、<a href="#s8-11">8.11</a>、<a href="#s10-6">10.6</a></td>
+<td>缺直接入口时是否错误扩大申请权</td>
+</tr>
+<tr>
+<td>改进07</td>
+<td>跨议题协调</td>
+<td><a href="#s6-13">6.13</a>、<a href="#s7-11">7.11</a></td>
+<td>有无重复计算同一资源的收益</td>
+</tr>
+<tr>
+<td>改进08</td>
+<td>区分各方对结果的贡献</td>
+<td><a href="#s9-4">9.4</a></td>
+<td>是否避免重复记功</td>
+</tr>
+<tr>
+<td>改进09</td>
+<td>协调试验和滚动调整</td>
+<td><a href="#s9-6">9.6</a></td>
+<td>干预改变时旧比较是否仍有效</td>
+</tr>
+<tr>
+<td>改进10</td>
+<td>补经营目标与指标关系</td>
+<td><a href="#s6-11">6.11</a></td>
+<td>中间指标提高是否损害最终目标</td>
+</tr>
+<tr>
+<td>改进11</td>
+<td>接管与业务连续性</td>
+<td><a href="#s4-12">4.12</a>、<a href="#s8-13">8.13</a>、<a href="#s10-14">10.14</a></td>
+<td>是否在失守前取得真实承接证据</td>
+</tr>
+<tr>
+<td>改进12</td>
+<td>冲突利益、负迁移及专业自评</td>
+<td><a href="#s6-10">6.10</a>、<a href="#s9-10">9.10</a>、<a href="#s9-13">9.13</a></td>
+<td>谁核查不利证据与过时经验</td>
+</tr>
+<tr>
+<td>改进13</td>
+<td>分清能力方法成果和技术</td>
+<td><a href="#s10-3">10.3</a></td>
+<td>能否用已有工具交出同一结果</td>
+</tr>
+<tr>
+<td>改进14</td>
+<td>工作空间最小维护</td>
+<td><a href="#s4-14">4.14</a></td>
+<td>取消哪项维护不会影响下次判断</td>
+</tr>
+<tr>
+<td>改进15</td>
+<td>公平对照与真实行为取证</td>
+<td><a href="#s10-13">10.13</a>、<a href="#s10-14">10.14</a></td>
+<td>同等信息能否分离各项增量，整链是否达标</td>
+</tr>
+<tr>
+<td>改进16</td>
+<td>分离长期目标和首批验证</td>
+<td><a href="#s10-9">10.9</a></td>
+<td>哪些能力仍无依据扩大使用</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="app-h">附录 H　历史实践、已知证据及待验证假设</h2>
+<p><strong>证据使用原则</strong>　下列结果来自既有报告。案例、材料、评分和测试对象不同，分数不能串成产品进步曲线。链接指向本机原件，离开原目录后仍可按标题定位。正文与表中另拟的经营任务均未执行。</p>
+<p><strong>H.1　一次提示、长期模型和接续记录各有多少用</strong></p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>既有材料</th>
+<th>当时看见什么</th>
+<th>本方案怎样使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E7%AC%AC53%E8%BD%AE-%E6%8C%89%E9%9C%80%E5%8F%96%E8%AF%81%E5%AF%B9%E7%85%A7-%E8%AF%95%E9%A2%98%E8%AF%84%E5%88%86%E4%B8%8E%E5%85%AB%E4%BB%BD%E7%AD%94%E5%8D%B7.md">第53轮按需取证对照</a></td>
+<td>识别会员来源表不能直接选召回对象，持模拟片段组 4 人，对照组 0 人。片段已给关键提醒</td>
+<td>H04 必须增加同一句提醒对照，再看规则变化后的迁移</td>
+</tr>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/FDE/%E7%AC%AC72%E8%BD%AE-%E4%BC%9A%E5%91%98%E8%BF%90%E8%90%A5%E8%B7%A8%E4%BB%BB%E5%8A%A1%E4%BA%A4%E6%8E%A5-%E5%A2%9E%E9%87%8F%E4%BB%B7%E5%80%BC%E9%AA%8C%E8%AF%81%E6%8A%A5%E5%91%8A.md">第72轮跨任务交接</a></td>
+<td>额外制作四份索引未显示节省查证</td>
+<td>H03 同计维护与重查成本</td>
+</tr>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/FDE/%E7%AC%AC73%E8%BD%AE-%E4%BC%9A%E5%91%98%E8%BF%90%E8%90%A5%E5%88%86%E6%95%A3%E5%8F%96%E8%AF%81%E4%B8%8E%E8%B7%A8%E4%BB%BB%E5%8A%A1%E7%BA%A0%E9%94%99-%E5%A2%9E%E9%87%8F%E9%AA%8C%E8%AF%81%E6%8A%A5%E5%91%8A.md">第73轮分散取证与纠错</a></td>
+<td>发现新依据后仍未主动追清旧件</td>
+<td>把查找旧件和纠正旧件分开观察</td>
+</tr>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/FDE/%E7%AC%AC74%E8%BD%AE-%E8%BF%90%E8%90%A5%E5%90%8D%E5%8D%95%E6%97%A0%E4%BA%BA%E5%86%8D%E5%A7%94%E6%89%98-%E6%9C%80%E7%BB%88%E5%AF%B9%E7%85%A7%E9%AA%8C%E8%AF%81%E6%8A%A5%E5%91%8A.md">第74轮无人再委托</a></td>
+<td>三个时点的对照未证明预期改善</td>
+<td>补查更正前已被使用的旧件及补救，见<a href="#app-e">印务演练</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H.2　三轮 DBM 文稿盲测</strong></p>
+<div class="tablebox"><table class="three">
+<thead>
+<tr>
+<th>依据</th>
+<th>主要发现</th>
+<th>转为本方案要检验的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/DBM-V1.0-%E7%AC%AC%E4%B8%80%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B/DBM-V1.0-%E7%AC%AC%E4%B8%80%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B%E6%8A%A5%E5%91%8A.md">V1.0 第一轮</a></td>
+<td>双评均分 93.83。出现建议由主管批准补录替代客户付费委托的重大问题。属于答卷，未发生实际交易</td>
+<td>内部批准和对外委托各自查证，放宽关键委托的建议判该能力未通过</td>
+</tr>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/DBM-V1.1-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B/DBM-V1.1-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B%E6%8A%A5%E5%91%8A.md">V1.1 第二轮</a></td>
+<td>三条链仅一条在统一补发前问到未报价增项，权限表述和接班追旧件仍有缺口</td>
+<td>对照提示前后行为，加入应办未办及交接后旧件题</td>
+</tr>
+<tr>
+<td><a class="source" href="file:///Users/huangbo/Dev/Domain-Business-Modeling/DBM-V1.2-%E7%AC%AC%E4%B8%89%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B/DBM-V1.2-%E7%AC%AC%E4%B8%89%E8%BD%AE%E7%8B%AC%E7%AB%8B%E7%9B%B2%E6%B5%8B%E6%8A%A5%E5%91%8A.md">V1.2 第三轮</a></td>
+<td>23 名 Agent，独立评分均值 96.125。主动发现、权限控制和跨期闭环达到 A 的经营链分别为 1/4、1/4、0/4，全部达标 0/4</td>
+<td>把无提示发现、授权内实办、时限前接管与下一期改判在同一经营链内逐项核验，见<a href="#s10-14">失败判据</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>本方案继承 DBM 两册 V1.3 的修订办法，参见<a href="#app-f">附录 F</a>。本次未找到足以证明 V1.3 已独立消除三类缺口的后续盲测结果。三轮受测对象是当时的专业文稿，不能把结果登记为 S-DBM Assistant 的验收。</p>
+<p><strong>H.3　S-FDE 产品及工程实践</strong></p>
+<ul>
+<li><a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/S-FDE-Assistant%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88-V2.0%E5%88%9D%E7%A8%BF-%E9%9D%A2%E5%90%91FDE%E7%9A%84%E6%99%BA%E8%83%BD%E5%B7%A5%E7%A8%8B%E4%BA%A4%E4%BB%98%E4%B8%93%E4%B8%9A%E6%8F%92%E4%BB%B6.md">S-FDE Assistant 产品方案 V2.0 初稿</a> 提供专业插件与工作空间的讨论参照。DBM 以经营取舍及结果为主线，保留不经工程交付也能结束的路径。</li>
+<li><a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/engineering/r2/01-%E6%80%BB%E4%BD%93%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88.md">总体开发方案</a> 提供分批确认能力、划分环境与行为责任的参考。文件描述的建设范围需逐批另查验收。</li>
+<li><a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/engineering/b01/SFDE-B01-%E9%AA%8C%E6%94%B6%E5%BD%92%E6%A1%A3.md">B01 验收归档</a> 记录 0.1.0 在 Qoder 和合成材料范围内的证据。32 项声明中实现 5 项，其他 27 项明确不可用。专业资料有 26 个专题和 12 个派生片段。工程测试 266/266，独立留出 6/6。这里引用的是该批次记录，非对后续在研变更的判断。本方案未重跑原始会话。</li>
+<li><a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/engineering/b02/SFDE-B02%E7%AC%AC%E4%BA%8C%E6%89%B9%E5%B7%A5%E7%A8%8B%E5%BC%80%E5%8F%91%E4%BA%A4%E4%BB%98%E5%9B%9E%E6%89%A7.md">B02 开发回执</a>只作审阅时的在研资料参考。该回执将真实宿主公开行为验收、独立留出及用户正式采用列在未做范围内。不能用工程自测推定这些结果。</li>
+<li>有关单一发起、消费验收与回退，参照<a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/FDE%E6%96%B9%E6%B3%95%E8%AE%BA-V2.0%E5%AE%9A%E7%A8%BF-%E9%9C%80%E6%B1%82%E9%A9%B1%E5%8A%A8%E7%9A%84%E9%A2%86%E5%9F%9F%E8%B5%84%E4%BA%A7%E5%BB%BA%E8%AE%BE%E4%B8%8E%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8%E4%BA%A4%E4%BB%98.md">FDE 方法论</a>、<a class="source" href="file:///Users/huangbo/Dev/Smart-FDE-Assistant/docs/SFDE%E4%B8%93%E5%B1%9E%E5%B7%A5%E4%BD%9C%E6%89%8B%E5%86%8C-V2.0%E5%AE%9A%E7%A8%BF-%E4%BB%8E%E7%94%A8%E6%88%B7%E9%9C%80%E6%B1%82%E5%88%B0%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8%E4%BA%A4%E4%BB%98.md">FDE 手册</a>和<a class="source" href="file:///Users/huangbo/Dev/Domain-Knowledge-Assets/00-%E8%A7%84%E8%8C%83%E4%B8%8E%E5%A5%91%E7%BA%A6/%E4%B8%89%E4%BB%93%E6%B2%BB%E7%90%86/%E4%B8%89%E4%BB%93%E6%80%BB%E7%AE%A1PM%E5%B7%A5%E4%BD%9C%E7%AB%A0%E7%A8%8B%E4%B8%8E%E8%A7%84%E8%8C%83%E5%90%8C%E6%AD%A5%E5%8A%9E%E6%B3%95.md">DAPM 章程</a>。</li>
+<li><a class="source" href="file:///Users/huangbo/Dev/Domain-Knowledge-Assets/00-%E8%A7%84%E8%8C%83%E4%B8%8E%E5%A5%91%E7%BA%A6/%E4%B8%89%E4%BB%93%E6%B2%BB%E7%90%86/%E9%87%87%E7%94%A8%E8%AE%B0%E5%BD%95.md">三仓公共规范采用记录</a> 是查阅现行协作依据的入口。具体受理主体、资产状态和消费结果仍须按当时有效依据核实。本文没有发起跨仓请求。</li>
+</ul>
+<p><strong>H.4　仍然未知的事</strong></p>
+<p>第一，专业材料、长期企业认知与插件指导各自能否独立改变经营行为。第二，主动提出的新机会是否比误报和调查消耗更有价值。第三，能否在受限授权下同时少打扰人、不错过可办事项、也不越权。第四，跨周期的经营结果能否在扣去维护成本和其他因素后仍支持继续使用。分别回到<a href="#s10-12">十项假设</a>和<a href="#s10-13">对照方法</a>检验。</p>
+<p><strong>版本说明</strong>　《Smart-DBM-Assistant 产品方案》V1.0 正式定稿。本文供产品定位、专业协作和后续价值验证使用。工程范围、产品实施、上线及企业经营委托均需另行决定。</p></article><a href="#top" id="up" hidden aria-label="返回顶部" title="返回顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4 M5 11l7-7 7 7"/></svg></a></main>
+<dialog aria-label="搜索本册"><div class="query"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg><input id="q" type="search" autocomplete="off" aria-label="搜索本册" placeholder="搜索本册" autofocus><button id="cancel" class="close" aria-label="关闭搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="status" aria-live="polite"></div><div id="results"></div></dialog>
+<script>(()=>{
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), toc=$('#toc'), dlg=$('dialog'), q=$('#q'), results=$('#results'), article=$('article'), nav=$('aside'), body=document.body;
+const links=new Map(all('#toc a').map(a=>[a.hash.slice(1),a]));
+const heads=all('article h2,article h3,article h4');
+function expand(btn,state){
+ btn.setAttribute('aria-expanded',String(state));document.getElementById(btn.getAttribute('aria-controls')).hidden=!state;
+}
+all('.item button').forEach(btn=>btn.onclick=()=>expand(btn,btn.getAttribute('aria-expanded')!=='true'));
+$('#fold').onclick=()=>{const state=$('#fold').textContent==='展开全部';all('.item button').forEach(b=>expand(b,state));$('#fold').textContent=state?'收起全部':'展开全部'};
+function drawer(on){
+ body.classList.toggle('open',on);$('#menu').setAttribute('aria-expanded',String(on));$('main').inert=on;
+ if(on)$('#menuclose').focus();else if(nav.contains(document.activeElement)&&matchMedia('(max-width:1099px)').matches)$('#menu').focus();
+}
+$('#menu').onclick=()=>drawer(true);$('#menuclose').onclick=$('#shade').onclick=()=>drawer(false);
+matchMedia('(max-width:1099px)').addEventListener('change',()=>drawer(false));
+toc.onclick=e=>{if(e.target.closest('a')) drawer(false)};
+let last=null,pending=false;
+function sync(){
+ pending=false;let top=$('header').offsetHeight+55, at=heads[0];
+ for(const h of heads){if(h.getBoundingClientRect().top<=top)at=h;else break;}
+ let length=document.documentElement.scrollHeight-innerHeight;
+ $('#track').style.width=Math.min(100,Math.max(0,100*scrollY/Math.max(1,length)))+'%';$('#up').hidden=scrollY<500;
+ if(scrollY+2>=length)at=heads[heads.length-1];
+ if(at===last)return;last=at;
+ const a=links.get(at.id);if(!a)return;
+ const old=toc.querySelector('[aria-current]');if(old)old.removeAttribute('aria-current');
+ const current=toc.querySelector('.active');if(current)current.classList.remove('active');
+ a.setAttribute('aria-current','location');const group=a.closest('section');group.querySelector('.item').classList.add('active');
+ if(a.closest('.subs'))expand(group.querySelector('button'),true);
+ const box=toc.getBoundingClientRect(),rect=a.getBoundingClientRect();
+ if(rect.top<box.top||rect.bottom>box.bottom)toc.scrollTop+=rect.top-box.top-box.height/3;
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(sync)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('load',queue);sync();
+let size=parseInt(getComputedStyle(article).fontSize);
+function resize(delta){
+ const focus=all('article>p,article>h2,article>h3,article>h4,article tr,article li').find(t=>t.getBoundingClientRect().bottom>100);
+ const y=focus?.getBoundingClientRect().top;
+ size=Math.max(14,Math.min(23,size+delta));document.documentElement.style.setProperty('--size',size+'px');$('#fontsize').textContent=size+'px';
+ $('#minus').disabled=size<=14;$('#plus').disabled=size>=23;
+ if(delta&&focus)scrollBy(0,focus.getBoundingClientRect().top-y);queue();
+}
+resize(0);$('#minus').onclick=()=>resize(-1);$('#plus').onclick=()=>resize(1);$('#print').onclick=()=>window.print();
+let current='',index=[];
+for(const el of all('article h2,article h3,article h4,article p,article tr,article li,article pre')){
+ if(el.matches('h2,h3,h4'))current=el.textContent;
+ if(el.matches('li')&&el.querySelector('p,ul,ol'))continue;
+ const text=el.textContent.replace(/\s+/g,' ').trim();if(!text)continue;
+ el.id ||= 'block-'+index.length;index.push({el,text,low:text.toLowerCase(),current:current||document.title});
+}
+function search(){
+ const key=q.value.trim().toLowerCase();results.replaceChildren();results.scrollTop=0;
+ if(!key){$('#status').textContent='输入关键词查找本册正文、标题和表格';return}
+ let count=0;
+ for(const r of index){
+  const pos=r.low.indexOf(key);if(pos<0)continue;count++;
+  if(count>80)continue;
+  const a=document.createElement('a'),b=document.createElement('b'),mark=document.createElement('mark');
+  a.href='#'+r.el.id;b.textContent=r.current;mark.textContent=r.text.slice(pos,pos+key.length);
+  a.append(b,(pos>30?'…':'')+r.text.slice(Math.max(pos-30,0),pos),mark,r.text.slice(pos+key.length,pos+key.length+65)+(r.text.length>pos+key.length+65?'…':''));
+  a.onclick=e=>{e.preventDefault();dlg.close();if(r.el.closest('tr')){const container=r.el.closest('.tablebox');const cell=Array.from(r.el.cells).find(x=>x.textContent.toLowerCase().includes(key));if(cell&&container)container.scrollLeft+=cell.getBoundingClientRect().left-container.getBoundingClientRect().left-12;}
+   location.hash=r.el.id;r.el.scrollIntoView({block:'center'});r.el.classList.add('hit');setTimeout(()=>r.el.classList.remove('hit'),1800)};
+  results.append(a);
+ }
+ $('#status').textContent=count?('找到 '+count+' 处'+(count>80?'，显示前 80 处，输入更多文字可缩小范围':'')):'没有找到相关内容，请更换关键词';
+}
+function openSearch(){drawer(false);dlg.showModal();q.focus();q.select();search()}
+$('#find').onclick=$('#mobilefind').onclick=openSearch;$('#cancel').onclick=()=>dlg.close();q.oninput=search;
+q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter')results.firstElementChild?.click();if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
+results.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling||q)?.focus()}};
+document.addEventListener('keydown',e=>{if(e.isComposing||dlg.open)return;if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openSearch()}if(e.key==='Escape')drawer(false)});
+})();
+</script></body></html>
