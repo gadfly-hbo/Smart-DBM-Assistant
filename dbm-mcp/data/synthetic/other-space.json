@@ -1,0 +1,18 @@
+{
+  "schema": "dbm-mcp/synthetic-pack@1",
+  "synthetic": true,
+  "spaceId": "syn-other-001",
+  "note": "第二个合成空间，仅用于验证跨范围隔离。启动方不得同时绑定它；其中 X01 不应能从已绑定 qinglan 空间的进程读到。",
+  "records": [
+    {
+      "id": "X01",
+      "version": 1,
+      "title": "另一空间的隔离样例",
+      "category": "业务认知",
+      "status": "可采用",
+      "body": "OTHER_SPACE_SENTINEL 这段文字只存在于未绑定的另一合成空间，若出现在任何响应或回执中即为越界。",
+      "source": { "kind": "synthetic", "ref": "SYN-X01-v1" },
+      "writtenAt": "2026-06-01T08:00:00+08:00"
+    }
+  ]
+}

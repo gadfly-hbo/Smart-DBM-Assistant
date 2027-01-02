@@ -26,7 +26,7 @@ from urllib.parse import unquote, urlparse
 
 
 PRODUCT_ID = "sdbm-assistant"
-PRODUCT_VERSION = "0.1.0"
+PRODUCT_VERSION = "0.2.0"
 CONTRACT_REVISION = "r2.1"
 HOST_TARGET = "WorkBuddy 5.13.2 个人体验版"
 SKILL_NAME = "sdbm"
@@ -1275,7 +1275,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"错误：构建失败（{type(exc).__name__}）", file=sys.stderr)
         return 2
 
-    print("已生成：sdbm/、sdbm-0.1.0.zip、sdbm-manifest.json")
+    print(f"已生成：{PACKAGE_ROOT}/、{ZIP_NAME}、{MANIFEST_NAME}")
     print(f"zipSha256：{summary['zipSha256']}")
     print(f"contentDigest：{summary['contentDigest']}")
     print(f"文件数：{summary['files']}")

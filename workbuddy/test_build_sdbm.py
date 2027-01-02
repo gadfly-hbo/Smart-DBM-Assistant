@@ -3,11 +3,15 @@
 
 from __future__ import annotations
 
+from contextlib import redirect_stdout
+import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 
@@ -276,6 +280,56 @@ class BuildTests(unittest.TestCase):
         summary_again = b.build(self.src, out_again, self.sources)
         self.assertEqual(summary["zipSha256"], summary_again["zipSha256"])
         self.assertEqual(summary["contentDigest"], summary_again["contentDigest"])
+
+    def test_020_static_entry_and_navigation(self) -> None:
+        b.build(self.src, self.out, self.sources)
+        manifest = json.loads((self.out / b.MANIFEST_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(manifest["productVersion"], "0.2.0")
+        self.assertEqual(manifest["zip"]["path"], "sdbm-0.2.0.zip")
+        self.assertEqual(manifest["skillName"], "sdbm")
+        self.assertEqual([source["revision"] for source in manifest["sources"]], ["V1.3", "V1.3"])
+        with zipfile.ZipFile(self.out / manifest["zip"]["path"]) as archive:
+            self.assertCountEqual(archive.namelist(), [
+                "sdbm/SKILL.md", "sdbm/references/index.md",
+                "sdbm/references/dbm-methodology.md", "sdbm/references/dbm-handbook.md",
+            ])
+            entry = archive.read("sdbm/SKILL.md")
+            index = archive.read("sdbm/references/index.md")
+        self.assertEqual(b.sha256_bytes(entry), manifest["guidanceDigest"])
+        self.assertEqual(b.sha256_bytes(index), manifest["navigationDigest"])
+        text = entry.decode("utf-8")
+        self.assertIn(manifest["productVersion"], text)
+        self.assertEqual(set(re.findall(r"\bdbm_[a-z_]+\b", text)),
+                         {"dbm_search", "dbm_read", "dbm_save", "dbm_relations"})
+        self.assertEqual(re.findall(r"^\| (\d{2}) \|", index.decode("utf-8"), re.M),
+                         [f"{i:02d}" for i in range(1, 11)])
+
+    def test_020_cli_summary_and_identical_manifests(self) -> None:
+        # 只替换测试用的源规格。独立的 CLI 拒绝合成原件用例仍走生产入口。
+        build = b.build
+        result = io.StringIO()
+        with patch.object(b, "build", side_effect=lambda src, out: build(src, out, self.sources)):
+            with redirect_stdout(result):
+                status = b.main(["--source-dir", str(self.src), "--output", str(self.out)])
+        self.assertEqual(status, 0)
+        self.assertIn("sdbm-0.2.0.zip", result.getvalue())
+        self.assertNotIn("sdbm-0.1.0.zip", result.getvalue())
+        second = self.root / "second"
+        build(self.src, second, self.sources)
+        for filename in (b.MANIFEST_NAME, b.ZIP_NAME):
+            self.assertEqual((self.out / filename).read_bytes(), (second / filename).read_bytes())
+
+    def test_020_preserves_conflicting_legacy_output(self) -> None:
+        legacy = self.out / "sdbm" / "SKILL.md"
+        legacy.parent.mkdir(parents=True)
+        legacy.write_bytes(b"synthetic-legacy-skill")
+        old_zip = self.out / "sdbm-0.1.0.zip"
+        old_zip.write_bytes(b"synthetic-legacy-archive")
+        with self.assertRaises(b.BuildError):
+            b.build(self.src, self.out, self.sources)
+        self.assertEqual(legacy.read_bytes(), b"synthetic-legacy-skill")
+        self.assertEqual(old_zip.read_bytes(), b"synthetic-legacy-archive")
+        self.assertFalse((self.out / "sdbm-0.2.0.zip").exists())
 
     def test_wrong_digest_rejected(self) -> None:
         bad_src = self.root / "src-bad"
